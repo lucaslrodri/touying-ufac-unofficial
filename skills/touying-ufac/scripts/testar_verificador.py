@@ -23,6 +23,8 @@ CASOS = """\
   #image("assets/fotos/a.jpg")
 ]
 #align(center + horizon, image("assets/fotos/a.jpg")) // aponta
+#align(horizon + center, image("assets/fotos/a.jpg")) // aponta
+#align(center, figure(image("assets/fotos/a.jpg"), caption: [x])) // aponta
 #align(center, box(radius: 6pt, clip: true, image("assets/fotos/a.jpg"))) // aponta
 #cols[Texto][#align(center, image("assets/fotos/a.jpg"))] // aponta
 #align(center, box(width: 50%, figure(image("assets/fotos/a.jpg"), caption: [x]))) // aponta

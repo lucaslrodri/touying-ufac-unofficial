@@ -74,7 +74,8 @@ Funções (regra 3, explícito é melhor que implícito):
 
 Figuras (regra 4):
 - FIGURA_ALINHADA (REVISAR): no corpo de um slide ==, também numa coluna, figura de figures/, image(, table(
-  ou figure( centrada com #align(center, ..): vai num #figure, que já centraliza. O #ending-slide não conta.
+  ou figure( centrada com #align(center, ..): vai num #figure, que já centraliza (o figure( só perde o #align).
+  O #ending-slide não conta.
 - FIGURA_NO_DECK (REVISAR): lq.diagram(, diagram( do fletcher, cetz.canvas( ou zap.circuit( num arquivo de slide:
   a figura vai para figures/<tipo>/<nome>.typ e entra no slide com include. AVISO, um só, com a contagem: chamadas,
   nos slides, de funções do header.typ ou do common.typ que montam figura (como grafico()).
@@ -1201,10 +1202,10 @@ def verificar_icone_na_parte(fonte, slides, ach):
                 break
 
 # #align(center, ..) em volta de include "figures/..", image(, table( ou figure(, também com box(..) no meio
-# (box(radius: 6pt, clip: true, image(..))), com center + horizon e na forma #align(center)[#image(..)], de uma linha
+# (box(radius: 6pt, clip: true, image(..))), com center + horizon (ou horizon + center) e na forma #align(center)[#image(..)], de uma linha
 # para a outra
 RE_ALIGN_FIGURA = re.compile(
-    r"(?<![\w.-])align\(\s*center\b[^,)\[\n]*(?:,\s*|\)\s*\[\s*#?)(?:box\([^\n]*?)?"
+    r"(?<![\w.-])align\(\s*(?:\w+\s*\+\s*)?center\b[^,)\[\n]*(?:,\s*|\)\s*\[\s*#?)(?:box\([^\n]*?)?"
     r"(include\b|image\s*\(|table\s*\(|figure\s*\()")
 
 
@@ -1220,9 +1221,11 @@ def verificar_figura_alinhada(fonte, slides, ach):
             texto = texto[:enc.start()]
         for m in RE_ALIGN_FIGURA.finditer(texto):
             ln = s.ini + texto.count("\n", 0, m.start())
+            nome = m.group(1).rstrip("( ")
+            conserto = ("tire o #align(center, ..): o #figure já centraliza" if nome == "figure" else
+                        "ponha num #figure, que já centraliza (com caption: [..] se houver legenda)")
             ach.add("REVISAR", "FIGURA_ALINHADA", fonte.onde(ln, True),
-                    f"{m.group(1).rstrip('( ')} centrada com #align(center, ..): ponha num #figure, que já centraliza "
-                    "(com caption: [..] se houver legenda); também numa coluna de cols ou grid, nunca "
+                    f"{nome} centrada com #align(center, ..): {conserto}; também numa coluna de cols ou grid, nunca "
                     "#align(center, ..).", fonte.trecho(ln))
 
 
