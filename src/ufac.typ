@@ -315,7 +315,7 @@
 /// The box of a question or example, as in a printed handout, drawn on the page: the fill in the color
 /// lightened 95%, the badge with the title over the top border and the footer of the slide over the bottom one, in the
 /// color of the item, its lines being the bottom border (the outline is open at the bottom and its sides turn into
-/// them). It is the background of every page of the slide, so a content longer than one page goes on to the next one,
+/// them). It is the background of every page of the slide, so content longer than one page goes on to the next one,
 /// in the same box; the content itself flows in the body of the page, inside the box. The geometry is in absolute
 /// lengths: the text of the slides is 22pt and the one of the footer 20pt.
 /// -> dictionary

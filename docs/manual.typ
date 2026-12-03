@@ -214,7 +214,7 @@ Headings build the deck: no function call is needed for the ordinary slides.
   [`== Title`], [new slide with a blue header, fitted to the width],
   [`==`], [a slide without a title, with the footer],
   [`== Title <question>`, `<example>`], [question or example: a box filling the slide, numbered (@items)],
-  [`=== Subtitle`], [a pill; no new slide; repeated at the top of every continuation page],
+  [`=== Subtitle`], [a pill; no new slide; repeated at the top of every continuation page (@slides)],
   [`==== Subtitle`], [the same pill, not repeated],
   [`---`, `#pagebreak()`], [next page of the same slide (same header; in a question or example, the same box and number)],
 )
@@ -251,8 +251,8 @@ with the same header (the number in the footer counts the pages); long content g
 
 The `===` subtitle is repeated on the pages that continue the slide, unless the continuation starts with another
 `===`; that holds for `---`, `#pagebreak()` and content that overflows. Only a `===` written directly in the slide is
-repeated: one inside a column, an `emph-box` or a `>` box, a callout or a `#[ ]` with a rule of its own (`#set`,
-`#show`) stays where it is written.
+repeated: one inside a column, a box (an `emph-box`, for example), a callout or a `#[ ]` with a rule of its own
+(`#set`, `#show`) stays where it is written.
 
 #slide-example("subtitle", pages: (1, 2))
 
@@ -304,10 +304,10 @@ line and "Solution." or "Answer." in bold at the start of the text that follows.
 solution starts on the next line. With a `#pause` right before or after the marker, the solution appears on the next
 step of the slide (@touying).
 
-After a blank line, the word stays alone on its line and the solution starts a new paragraph. Before a `-`, `+` or `->`
-list, a `>` box, a quote, an `emph-box`, a figure, a table, a block equation or a code block, the word stays alone on
-its line too; when a figure, a table, a box or another block does not fit on the page, the line and the word go with
-it to the next page.
+With a blank line after the marker, the word stays alone on its line and the solution starts a new paragraph. Before a
+`-`, `+` or `->` list (or an `#arrow-list`), a `>` box, a quote, an `emph-box`, a figure, a table, a block equation or
+a code block, the word stays alone on its line too. Alone on its line, the word goes with what follows it: when that
+does not fit on the page, the line and the word go with it to the next page.
 
 A question or example goes on until a slide of another kind: long content continues on the next page in the same
 box, with the same number, and `---` or `#pagebreak()` breaks the page by hand. `#question-slide` and

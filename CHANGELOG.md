@@ -9,14 +9,15 @@ Breaking changes, and how to move a 0.3.0 deck:
 
 New:
 
-- The PDF bookmarks of a question or example carry its initial, its number and its title, after a dash: "Q1.2 — Title", "E1.1 — Title"; "Q1" with `counter-prefix: none`, and "Q1.2" alone without a title. The initial is the one of the name on the badge, in the language of the deck ("P" for "Pregunta") or of `question-name` and `example-name`. The continuation pages of a question add no bookmark, the other slides and the sections keep their titles alone, and Typst's own `outline` (`std.outline`) lists the slides with the same text.
+- The PDF bookmarks of a question or example carry its initial, its number and its title, after a dash: "Q1.2 — Title", "E1.1 — Title"; "Q1" with `counter-prefix: none`, and "Q1.2" alone without a title. The initial is the one of the name on the badge, in the language of the deck ("P" for "Pregunta") or of `question-name` and `example-name`. The continuation pages of a question or example add no bookmark, the other slides and the sections keep their titles alone, and Typst's own `outline` (`std.outline`) lists the slides with the same text.
 - The skill for AI agents (`skills/touying-ufac/`) writes questions (`<question>`, `#question-slide`), puts the figures, images and tables of the body of a slide in a `#figure`, and has no `common.typ`: what several decks of a subject share goes into the `header.typ` of each deck.
 - The code blocks know the languages most used in engineering, each with its logo in the pill: besides Python, MATLAB, Typst, Bash and Shell, now C, C++, Arduino (`ino`), Rust, Fortran, R, Assembly (also x86, ARM and RISC-V), VHDL, Verilog, SystemVerilog, LaTeX, Lean, Markdown, HTML, JavaScript, TypeScript and OpenSCAD, `m` for MATLAB and `shell` for Shell. A console session (`console`) goes in the gray box of the output, as "Console" / "Consola". For other languages, the deck passes the dictionary of the codly-languages package to `ufac-theme(code-languages:)`, and its logos come out at the height of the theme's (see *More languages: codly-languages* in the manual).
 
 Fixed:
 
-- A `===` inside a box, a column, a callout or a `#[ ]` with a rule of its own (`#set`, `#show`) stays where it is written, as the manual says: it is no longer repeated on the pages that continue the slide, nor shown there in place of the `===` of the slide.
-- The dashed line and the word of a solution ("Solution.", "Answer.") go with the figure, table or other block after them to the next page when it does not fit, instead of staying alone at the bottom of the page. `->` items, a `>` box (also before an equation) or a quote alone on the line after `#solution` or `#answer` are now a list, a box or a quote under the word, as after a blank line, instead of text after the word; `\>` keeps the sign as text.
+- A `===` inside a column, a box, a callout or a `#[ ]` with a rule of its own (`#set`, `#show`) stays where it is written, as the manual says: it is no longer repeated on the pages that continue the slide, nor shown there in place of the `===` of the slide.
+- The dashed line and the word of a solution ("Solution.", "Answer.") go with the list, figure, table or other block after them to the next page when it does not fit, instead of staying alone at the bottom of the page. `->` items, a `>` box, an equation box (a `>` before an equation) or a quote alone on the line after `#solution` or `#answer` are now a list, a box or a quote under the word, as after a blank line, instead of text after the word; `\>` keeps the sign as text.
+- In a question or example, the letters of `#set enum(numbering: "a)")` take the color of the box, as the default numbers do, instead of blue.
 
 ## 0.3.0
 
