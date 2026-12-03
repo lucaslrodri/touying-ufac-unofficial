@@ -1198,6 +1198,26 @@ def verificar_icone_na_parte(fonte, slides, ach):
                         "ícone só na apresentação do curso.", fonte.trecho(ln))
                 break
 
+# #align(center, include "figures/..") / image( / table( / figure(, também na forma #align(center)[#image(..)]
+RE_ALIGN_FIGURA = re.compile(
+    r"(?<![\w.-])align\(\s*center\s*(?:,\s*|\)\s*\[\s*#?)(include\b|image\s*\(|table\s*\(|figure\s*\()")
+
+
+def verificar_figura_alinhada(fonte, slides, ach):
+    """FIGURA_ALINHADA: no corpo de um slide ==, uma figura, imagem ou tabela centrada com #align(center, ..)."""
+    for s in slides:
+        if s.nivel != 2:
+            continue
+        for ln, t in s.linhas():
+            m = RE_ALIGN_FIGURA.search(t)
+            if m:
+                ach.add("REVISAR", "FIGURA_ALINHADA", fonte.onde(ln, True),
+                        f"{m.group(1).rstrip('( ')} centrada com #align(center, ..): no corpo do slide, a figura, a "
+                        "imagem ou a tabela entra num #figure, que já centraliza (com caption: [..] se houver "
+                        "legenda). Fora do #figure só a imagem de uma coluna de cols ou grid e a tabela que continua "
+                        "sozinha na página seguinte.", fonte.trecho(ln))
+
+
 RE_TITULO_RESUMO = re.compile(r"^resumo\b", re.I)
 
 
@@ -2042,6 +2062,7 @@ def main():
             if f.papel == "slide":
                 verificar_roteiro(f, slides, ach)
                 verificar_icone_na_parte(f, slides, ach)
+                verificar_figura_alinhada(f, slides, ach)
                 verificar_questoes_e_exemplos(f, slides, ach)
                 verificar_figuras_no_slide(f, ach)
             if modo == "aula":
