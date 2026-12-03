@@ -175,3 +175,19 @@ The statement goes on after `---`, where `#answer` and a `+` list open the page.
 #solution(sep: [:\ ])
 - The tide rises.
 - The tide falls.
+
+== A list written as a function <example>
+`#solution` and `#list[..][..]` on the next line: right under the word, as a `-` list.
+
+#solution
+#list[The tide rises.][The tide falls.]
+
+== A list of dashes with its own spacing <example>
+`#solution` and a `-` list inside `#[ ]` with `#set list(spacing: 1.5em)`: the list keeps its spacing, also under the word.
+
+#solution
+#[
+  #set list(spacing: 1.5em)
+  - The tide rises.
+  - The tide falls.
+]

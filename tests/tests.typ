@@ -64,6 +64,7 @@
 #include "./sections/items-solution/body.typ"
 #include "./sections/items-solution-blocks/body.typ"
 #include "./sections/items-solution-break/body.typ"
+#include "./sections/items-solution-rules/body.typ"
 #include "./sections/items-colors/body.typ"
 #include "./sections/items-numbering/body.typ"
 #include "./sections/items-pages/body.typ"

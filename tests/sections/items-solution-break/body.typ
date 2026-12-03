@@ -108,3 +108,16 @@ The statement leaves no room for the word with the quote below it. The statement
 
 #answer
 #quote[The quote goes to the next page with "Answer.".]
+
+== The word before a list written as a function <question>
+The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. It goes on. It goes on. It goes on. It goes on. It goes on. It goes on. It goes on.
+
+#answer
+#enum(numbering: "a)")[The first item goes to the next page with "Answer.".][The second item]
+
+== The word under a repeated subtitle <example>
+=== A subtitle
+The statement leaves no room for the word with the figure below it. The statement leaves no room for the word with the figure below it. The statement leaves no room for the word with the figure below it. The statement leaves no room for the word with the figure below it. The statement leaves no room for the word with the figure below it. The statement leaves no room for the word with the figure below it. It goes on. It goes on. It goes on. It goes on. It goes on. It goes on.
+
+#solution
+#figure(image("../../logo.svg", height: 9em), caption: [The figure goes to the next page with "Solution.", under the subtitle.])
