@@ -43,6 +43,8 @@
 // (it reads the marker of a top-level `===`).
 #let _seg-mark = "ufac-subtitle-segment"
 #let _seg-body-mark = "ufac-subtitle-segment-body"
+// the marker that the header of a subtitle grid leaves on a continuation page, where the body of the page starts
+#let _flow-top-mark = "ufac-flow-top"
 /// True when the header of a subtitle grid is laid out on a later page than the start of its own body cell.
 /// -> bool
 #let _is-continuation() = {
@@ -50,6 +52,18 @@
   if outer.len() == 0 { return false }
   let inner = query(metadata.where(value: _seg-body-mark).after(outer.last().location()))
   inner.len() > 0 and inner.first().location().page() < here().page()
+}
+/// True when the current place opens the body of its page: at the top margin, or right under the subtitle that a
+/// continuation page repeats (where the header of the grid leaves `_flow-top-mark`). Needs context.
+/// -> bool
+#let _at-flow-top() = {
+  let tops = query(metadata.where(value: _flow-top-mark)).filter(m => m.location().page() == here().page())
+  let top = if tops.len() > 0 { tops.last().location().position().y } else {
+    let t = if type(page.margin) == dictionary { page.margin.at("top", default: none) }
+    if type(t) == relative and t.ratio == 0% { t.length.to-absolute() } else if type(t) == length { t.to-absolute() } else {
+      return false }
+  }
+  here().position().y <= top + 1pt
 }
 /// One segment of the slide body: a one-column grid whose repeated header re-shows the subtitle pill on the
 /// continuation pages.
@@ -66,7 +80,9 @@
     // on the first page only the height of the pill, empty
     grid.header(repeat: true, context {
       let t = title()
-      if t != none { if _is-continuation() { pill(t) } else { block(height: measure(pill(t)).height) } }
+      let continued = _is-continuation()
+      if t != none { if continued { pill(t) } else { block(height: measure(pill(t)).height) } }
+      if continued { metadata(_flow-top-mark) }
     }),
     { metadata(_seg-body-mark); context { let t = title(); if t != none { v(-measure(pill(t)).height) } }; body })
 }
@@ -138,7 +154,8 @@
 /// The opening of a solution: a thin dashed line almost from border to border of the box and the word ("Solução.",
 /// "Resposta.") in bold, in the color of the box darkened. The word opens the paragraph that follows the marker; after
 /// a blank line or before a list or a block (`_solution-start`), it is alone on its line, and it sticks to what
-/// follows. At the top of a slide (a continuation after `---`) there is nothing to separate, and the line is left out.
+/// follows. At the top of a slide (a continuation after `---`) or of a page there is nothing to separate, and the line
+/// is left out.
 /// -> content
 #let _solution-head(
   /// `"solution"` or `"answer"`. -> str
@@ -153,10 +170,14 @@
   alone: false,
 ) = {
   // the line goes 0.5em past the text (1em from the border) on each side: almost from border to border; it sticks to
-  // the word
+  // the word. At the top of a page (the word went to the next page with what follows it) there is nothing to separate,
+  // as after a `---`, and the line is not drawn; its block, of no height, stays: without it the word and what follows
+  // would take less room, and could fit back on the page before, where the line would be drawn again
   if line {
-    context block(above: 0.65em, below: 0.65em, sticky: true, move(dx: -0.5em, std.line(length: 100% + 1em,
-      stroke: (paint: _current-box-color(colors.primary), thickness: 0.4pt, dash: "dashed"))))
+    context block(above: 0.65em, below: 0.65em, sticky: true, if not _at-flow-top() {
+      move(dx: -0.5em, std.line(length: 100% + 1em,
+        stroke: (paint: _current-box-color(colors.primary), thickness: 0.4pt, dash: "dashed")))
+    })
   }
   // after a separator that ends with a line break, no space: it would indent the next line
   let tail = if type(sep) != content { () } else if sep.has("children") { sep.children } else { (sep,) }
