@@ -42,7 +42,7 @@ Touying and the theme, applies `ufac-theme` with the information of the deck, an
 #import "@preview/touying-ufac-unofficial:0.4.0": *
 ```
 
-The theme comes after Touying, as above: both export `alert` and `cols`, and the later import wins (@touying).
+The theme comes after Touying, as above; @touying says why.
 
 #slide-example("cover", columns: (1fr, 1fr))
 
@@ -683,11 +683,11 @@ dark ones as text on white; the tones are derived from the base color, and the n
     align(center + horizon, text(size: .7em, fill: ink, upper(c.to-hex()))))
 }
 
-#grid(
+#block(breakable: false, grid(
   columns: (auto,) + (1fr,) * 7, gutter: .35em, align: center + horizon,
   [], ..tones.map(t => text(size: .8em, if t == "" { [base] } else { raw("-" + t) })),
   ..families.map(f => (align(left, raw(f)), ..tones.map(t => swatch(colors.at(key(f, t)))))).flatten(),
-)
+))
 
 ```example
 A #highlight(
@@ -755,8 +755,8 @@ with two imports with `*`, the later one wins silently. Import the other package
 == Touying <touying>
 
 The theme leaves the features of Touying alone, and what a `#pause` covers is hidden until its step.
-The theme is imported after Touying for its own `#alert`, in the color of the box around it, and `#cols`, which has
-a `divider`.
+Both export `alert` and `cols`, and the theme comes after Touying for its own: `#alert` in the color of the box
+around it, and `#cols` with a `divider`.
 
 #slide-example("pause", pages: (1, 2, 3))
 
@@ -893,7 +893,8 @@ needs no change for it.
 
 = Moving from 0.2.0 <migration-0-2>
 
-A deck of 0.2.0 needs the changes of this table and, in some cases, those of the notes after it.
+A deck of 0.2.0 needs the changes of this table and, in some cases, those of the notes after it; then those of
+@migration, to reach this version.
 
 #table(
   columns: (1fr, 1.3fr),
