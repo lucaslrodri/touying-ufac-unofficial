@@ -3,8 +3,9 @@
 # the workflows themselves): the Tytanic suite; the template, the example decks and the deck of the README pictures
 # (docs/readme/gallery.typ); the packaging into a temporary folder, which checks the list of published files and the
 # version of every import, and that gotpm would publish the same files (the offline part of `package.sh --check`); the
-# templates of the skill (skills/touying-ufac/templates/); the error messages raised at layout (scripts/errors.sh);
-# then that README.md is in step with the decks (scripts/readme.sh).
+# templates of the skill (skills/touying-ufac/templates/), with the checker of the skill on them, and the test of the
+# checker; the error messages raised at layout (scripts/errors.sh); then that README.md is in step with the decks
+# (scripts/readme.sh).
 #
 # The template, the example decks and the tests that include them import `@preview/touying-ufac-unofficial:<version>`:
 # the script runs itself through scripts/with-preview.sh, which links that name to this working copy with gotpm while
@@ -50,9 +51,16 @@ diff -rq "$out" "$tmp/gotpm" >&2 || fail "gotpm would publish other files than s
 # (/data/soc.csv, /header.typ): a course folder in aula/, a deck folder in academico/ and circuitos/
 templates=skills/touying-ufac/templates
 for f in aula/slide-01/slide-01.typ academico/deck.typ circuitos/circuitos-zap.typ; do
-  typst compile $typst_fonts --root "$templates/${f%%/*}" "$templates/$f" "$tmp/skill.pdf" ||
+  typst compile $typst_fonts --root "$templates/${f%%/*}" "$templates/$f" "$tmp/skill-${f%%/*}.pdf" ||
     fail "$templates/$f does not compile"
 done
+# the checker of the skill passes the templates of its two modes with nothing to review, and its own test
+checker=skills/touying-ufac/scripts/verificar_deck.py
+python3 -B "$checker" --modo aula --sem-compilar --falhar-em revisar --root "$templates/aula" "$templates/aula/slide-01" \
+  "$tmp/skill-aula.pdf" > "$tmp/checker.txt" || { cat "$tmp/checker.txt" >&2; fail "the checker finds something in $templates/aula"; }
+python3 -B "$checker" --modo academico --sem-compilar --falhar-em revisar "$templates/academico" "$tmp/skill-academico.pdf" \
+  > "$tmp/checker.txt" || { cat "$tmp/checker.txt" >&2; fail "the checker finds something in $templates/academico"; }
+python3 -B skills/touying-ufac/scripts/testar_verificador.py
 sh scripts/errors.sh
 sh scripts/readme.sh --check
 
