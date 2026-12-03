@@ -1,6 +1,6 @@
 // Example deck of the touying-ufac-unofficial theme: the defense of an undergraduate thesis (`flavor: "tcc"`), with
 // the student and the advisors under their labels, the cover style "gradient", the tag of the work on the cover, and a
-// figure in a section and on a slide (the pictures, park.svg and song.svg, sit next to this file: use your own).
+// picture on a section slide and a figure on a slide (park.svg and song.svg sit next to this file: use your own).
 #import "@preview/touying:0.7.4": *
 #import "@preview/touying-ufac-unofficial:0.4.0": *
 
@@ -54,7 +54,7 @@
   -> Each syllable is a mark: time across, pitch up
   -> The classifier learns the marks of each species
 ][
-  // on a slide, a large image takes a height (a share of the content area), so that it fits with its caption
+  // on a slide, a large image needs a height (a share of the content area), so that it fits with its caption
   #figure(image("song.svg", height: 60%), caption: [The song of a great kiskadee.])
 ]
 

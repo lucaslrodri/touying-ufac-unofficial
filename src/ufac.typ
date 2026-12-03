@@ -445,8 +445,8 @@
 /// Default slide of the theme, with header and footer. Every `==` heading opens one, so it is rarely called by
 /// hand; the explicit form gives access to Touying's arguments.
 ///
-/// A top-level `===` subtitle is repeated on the continuation pages of the slide. A slide without a title is a `==`
-/// heading without text.
+/// A `===` subtitle written directly in the slide (not in a column, a box, a callout or a `#[ ]` with a rule of its own)
+/// is repeated on the continuation pages of the slide. A slide without a title is a `==` heading without text.
 ///
 /// ```typ
 /// #slide(composer: (1fr, 2fr))[Left][Right]
@@ -532,7 +532,7 @@
   /// Icon before the name: the name of an `icon`, any content (an image) or `none` for no icon; `auto` is the icon of
   /// the theme, `ufac-theme(example-icon:)` (a beaker). -> auto | none | str | content
   icon: auto,
-  /// Content of the slide. -> content
+  /// Content of the slide; `---` or `#pagebreak()` inside it continues the same example. -> content
   body,
 ) = [#heading(depth: 2, supplement: _kind-supplement(color, icon), title) <example> #body]
 
