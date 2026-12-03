@@ -36,3 +36,15 @@ The statement, with a box:
 ---
 
 Continuation: the pill of the question above, not the pill of the box.
+
+== A pill in brackets with a show rule
+=== The pill of the slide
+#[
+  #show strong: underline
+  === The pill with a show rule
+  An *underlined* word.
+]
+
+---
+
+Continuation: the pill of the slide above.
