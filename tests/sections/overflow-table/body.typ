@@ -2,8 +2,8 @@
 #import "../../common.typ": *
 == A long table
 === The schedule goes on to the next pages
-A table that does not fit splits across pages, as any long content, outside a `#figure` (which does not break): the
-header row comes back blue on each page, under the repeated pill, and no row runs into the footer.
+A table that does not fit, outside a `#figure`, splits across pages as any long content: the header row comes back
+blue on each page, under the repeated pill, and no row runs into the footer.
 
 #table(
   columns: (auto, 1fr, auto),
