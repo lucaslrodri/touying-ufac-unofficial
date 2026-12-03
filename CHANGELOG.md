@@ -15,8 +15,8 @@ New:
 
 Fixed:
 
-- A `===` inside a box, a column, a callout or a `#[ ]` with a `#set` stays in the flow: it is no longer repeated on the pages that continue the slide, nor shown there in place of the `===` of the slide, as the manual said.
-- The dashed line and the word of a solution ("Solution.", "Answer.") go with the figure, table or other block after them to the next page when it does not fit, instead of staying alone at the bottom of the page.
+- A `===` inside a box, a column, a callout or a `#[ ]` with a rule of its own (`#set`, `#show`) stays where it is written, as the manual says: it is no longer repeated on the pages that continue the slide, nor shown there in place of the `===` of the slide.
+- The dashed line and the word of a solution ("Solution.", "Answer.") go with the figure, table or other block after them to the next page when it does not fit, instead of staying alone at the bottom of the page. `->` items or a `>` box on the line after `#solution` or `#answer` are now a list or a box under the word, as after a blank line, where they were text after the word.
 
 ## 0.3.0
 

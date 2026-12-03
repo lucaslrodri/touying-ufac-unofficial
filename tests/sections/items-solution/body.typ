@@ -96,15 +96,3 @@ The next high tide is at 18:35.
 #pause
 
 The solution starts in a new paragraph, below the word.
-
-== The word before a figure that does not fit <example>
-The statement fills most of the page, so the figure of the solution does not fit below it. The statement fills most of the page, so the figure of the solution does not fit below it. The statement fills most of the page, so the figure of the solution does not fit below it. The statement fills most of the page, so the figure of the solution does not fit below it. The statement fills most of the page, so the figure of the solution does not fit below it.
-
-#solution
-#figure(image("../../logo.svg", height: 9em), caption: [The figure goes to the next page with the line and "Solution.".])
-
-== The word before a table that does not fit <question>
-The statement fills most of the page, so the table of the answer does not fit below it. The statement fills most of the page, so the table of the answer does not fit below it. The statement fills most of the page, so the table of the answer does not fit below it. The statement fills most of the page, so the table of the answer does not fit below it. The statement fills most of the page, so the table of the answer does not fit below it.
-
-#answer
-#figure(table(columns: 2, table.header([Tide], [Time]), [High], [6:10], [Low], [12:22], [High], [18:35], [Low], [0:47]))

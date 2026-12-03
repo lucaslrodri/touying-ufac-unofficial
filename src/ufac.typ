@@ -150,8 +150,8 @@
   /// Whether the word is alone on its line (after a blank line, or before a block such as a figure): then it sticks to
   /// what follows it, and goes with it to the next page instead of staying alone at the bottom of this one. -> bool
   alone: false,
-  /// Whether a blank line follows the marker, so that the solution is a paragraph after the word. -> bool
-  blank: false,
+  /// The function of the tight list right after the marker (`list`, `enum`), or `none`. -> function | none
+  tight: none,
 ) = {
   // the line goes 0.5em past the text (1em from the border) on each side: almost from border to border; it sticks to
   // the word
@@ -167,32 +167,53 @@
     text(weight: "bold", fill: _current-box-color(colors.primary).darken(30%), [#_words(text.lang).at(word)#sep])
     if not breaks { h(0.35em) }
   }
-  // alone, a sticky block in the place of the paragraph it was: next to a block a paragraph adds no spacing of its own
-  // (the line above, a figure or an equation below keep theirs), and before the paragraph that follows a blank line
-  // it is the spacing of a paragraph
-  if alone { context block(above: 0pt, below: if blank { par.spacing } else { 0pt }, sticky: true, head) } else { head }
+  // alone, a sticky block in the place of the paragraph it was, with the same spacing: above, the explicit 0pt gives
+  // way to the 0.65em of the line; below, the default spacing (`par.spacing`, as a paragraph's) gives way to the
+  // explicit one of the block that follows (an equation). A tight list keeps to the paragraph right before it with its
+  // own spacing (`par.leading` by default), which Typst leaves out after a block: the word gives it.
+  if alone {
+    context block(above: 0pt, sticky: true, ..if tight != none {
+      (below: if tight.spacing == auto { par.leading } else { tight.spacing })
+    }, head)
+  } else { head }
 }
 
-/// Whether a piece of the body of a slide starts a block of its own (a figure, a table, an image, a box, a list, an
-/// equation or a code block alone on its lines…) rather than a line of text: the word of a solution before it is then
-/// alone on its line. A `>` or a `->` at the start is a box or a list of the theme.
+/// What a solution starts with, from the pieces of the body after its marker (spaces and blank lines skipped): the
+/// function of a tight list (`list`, `enum`: no blank line before its second item), `"block"` for another block on its
+/// own lines (a figure, a table, an image, a box, a list with blank lines between its items, an equation or a code
+/// block…), or `none` for a line of text, which the word opens. A `->` or a `>` at the start is a list or a box of the
+/// theme, which opens a paragraph of its own; `\>` is text. A term list (`/ Term:`) goes on the line of the word.
 ///
-/// #test(`_starts-block(figure(rect()))`, `_starts-block([- item])`, `_starts-block([$ x $])`,
-///   `not _starts-block([text])`, `not _starts-block([$x$ and more])`, `_starts-block([> quoted])`)
-/// -> bool
-#let _starts-block(
-  /// The first piece of the content after the marker. -> content
-  c,
+/// #test(`_solution-start((figure(rect()),)) == "block"`, `_solution-start(([ ], list.item[a])) == list`,
+///   `_solution-start((enum.item[a], [ ], enum.item[b])) == enum`,
+///   `_solution-start((enum.item[a], parbreak(), enum.item[b])) == "block"`,
+///   `_solution-start(({ set enum(numbering: "a)"); enum.item[a] },)) == enum`, `_solution-start(([$ x $],)) == "block"`,
+///   `_solution-start([-> a].children) == "block"`, `_solution-start(([> quoted],)) == "block"`,
+///   `_solution-start(([text],)) == none`, `_solution-start([$x$ and more].children) == none`,
+///   `_solution-start([\> text].children) == none`, `_solution-start(([-5 degrees],)) == none`,
+///   `_solution-start((terms.item[a][b],)) == none`)
+/// -> function | str | none
+#let _solution-start(
+  /// The pieces of the body after the marker. -> array
+  ch,
 ) = {
-  let c = _unstyle(c)
-  if c.func() == _seq {
-    let rest = c.children.filter(x => x != [ ] and x.func() != parbreak)
-    return rest.len() > 0 and _starts-block(rest.first())
+  let i = ch.position(x => x.func() not in ([ ].func(), parbreak))
+  if i == none { return none }
+  let c = _unstyle(ch.at(i))
+  let after = ch.slice(i + 1)
+  if c.func() == _seq { return _solution-start(c.children + after) }
+  if c.func() in (list.item, enum.item) {
+    // a blank line before the next item of the same kind makes the list wide
+    let next = after.filter(x => x.func() != [ ].func())
+    let wide = next.len() > 1 and next.first().func() == parbreak and _unstyle(next.at(1)).func() == c.func()
+    return if wide { "block" } else if c.func() == list.item { list } else { enum }
   }
-  if c.func() in (figure, table, grid, block, align, pad, stack, columns, place, image, rect, square, circle,
-    ellipse, polygon, curve, list.item, enum.item, terms.item, heading) { return true }
-  if c.func() in (math.equation, raw) { return c.block }
-  _is-text(c) and (c.text == "-" or c.text.starts-with(">"))
+  if c.func() in (figure, table, grid, block, align, pad, stack, columns, image, rect, square, circle, ellipse,
+    polygon, curve, heading) { return "block" }
+  if c.func() in (math.equation, raw) { return if c.block { "block" } }
+  if not _is-text(c) { return none }
+  let arrow = c.text == "-" and after.len() > 0 and _is-text(after.first()) and after.first().text.starts-with(">")
+  if arrow or c.text.starts-with(">") { "block" }
 }
 
 /// The body of a question or example with the solution opened at its marker (`#solution`, `#answer`): the opening
@@ -222,8 +243,10 @@
   }
   // nothing before the marker but spaces and markers (a continuation after `---`): no line to separate
   let alone = head.all(c => c.func() in ([ ].func(), parbreak, metadata))
-  let own-line = blank or (rest.len() > 0 and _starts-block(rest.first()))
-  let opening = (_solution-head(word, line: not alone, sep: sep, alone: own-line, blank: blank),) + if blank { (parbreak(),) } else { () }
+  let start = _solution-start(rest)
+  // after a blank line a tight list does not keep to the word: the spacing of a paragraph
+  let tight = if not blank and type(start) == function { start }
+  let opening = (_solution-head(word, line: not alone, sep: sep, alone: blank or start != none, tight: tight),) + if blank { (parbreak(),) } else { () }
   (head + opening + rest).join()
 }
 

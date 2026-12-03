@@ -250,8 +250,9 @@ with the same header (the number in the footer counts the pages); a long content
 #slide-example("heading", pages: (1, 2))
 
 The `===` subtitle is repeated on the pages that continue the slide, unless the continuation starts with another
-`===`; that holds for `---`, `#pagebreak()` and a content that overflows. Only a top-level `===` is repeated: inside a
-`#[ ]` with a `#set`, a column, a box or a callout, the pill stays in the flow.
+`===`; that holds for `---`, `#pagebreak()` and a content that overflows. Only a `===` written directly in the slide is
+repeated: one inside a column, a box, a callout or a `#[ ]` with a rule of its own (`#set`, `#show`) stays where it is
+written.
 
 #slide-example("subtitle", pages: (1, 2))
 
@@ -298,10 +299,11 @@ Inside the box, the bold text, the markers, the links, the `===` pills and the r
 take the color of the item (@context-colors).
 
 `#solution` (in an example) and `#answer` (in a question), alone on a line like `#pause`, open the solution: a dashed
-line and "Solution." or "Answer." in bold at the start of the next paragraph; after a blank line, the word stays alone
-and the solution starts a new paragraph. Before a figure, a table or another block that does not fit on the page, the
-line and the word go with it to the next page. With a `#pause` right before or after the marker, the solution appears on the
-next step of the slide (@touying). The word ends with a period; `#answer(sep: ":")` ends it with a colon, and
+line and "Solution." or "Answer." in bold at the start of the next paragraph. After a blank line, the word stays alone
+and the solution starts a new paragraph. Before a block (a list, `->` items, a `>` box, a figure, a table, an equation,
+code…), the word stays alone on its line; when the block does not fit on the page, the line and the word go with it to
+the next page. With a `#pause` right before or after the marker, the solution appears on the next step of the slide
+(@touying). The word ends with a period; `#answer(sep: ":")` ends it with a colon, and
 `#solution(sep: [:\ ])` with a colon and a line break, so that the solution starts on the next line.
 
 A question or example goes on until a slide of another kind: a long content continues on the next page in the same

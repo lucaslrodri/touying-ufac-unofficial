@@ -54,6 +54,7 @@
 = Sections, titles \ and subtitles
 #placeholder()
 #include "./sections/subtitles/body.typ"
+#include "./sections/subtitles-nested/body.typ"
 #include "./sections/overflow/body.typ"
 #include "./sections/overflow-code/body.typ"
 #include "./sections/overflow-table/body.typ"
@@ -61,6 +62,8 @@
 #include "./sections/lone-shorthands/body.typ"
 #include "./sections/questions/body.typ"
 #include "./sections/items-solution/body.typ"
+#include "./sections/items-solution-blocks/body.typ"
+#include "./sections/items-solution-break/body.typ"
 #include "./sections/items-colors/body.typ"
 #include "./sections/items-numbering/body.typ"
 #include "./sections/items-pages/body.typ"
