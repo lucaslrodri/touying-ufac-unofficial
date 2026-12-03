@@ -246,21 +246,40 @@
   ch.slice(0, i) + (gapped,) + ch.slice(i + 1)
 }
 
+/// Whether a piece of a body holds the marker of a solution, also inside the piece that a `#set` or a `#show` wraps.
+/// -> bool
+#let _has-marker(
+  /// A piece of a body. -> any
+  c,
+) = _solution-marker(c) != none or (type(c) == content and (
+  (c.func() == _styled and _has-marker(c.child)) or (c.func() == _seq and c.children.any(_has-marker))))
+
 /// The body of a question or example with the solution opened at its marker (`#solution`, `#answer`): the opening
 /// takes the place of the marker. The word opens the paragraph that follows the marker; after a blank line, it stays
 /// alone on its line and the solution starts in a new paragraph, and before a list or a block it stays alone on its
-/// line too, in a block that goes with them to the next page.
-/// A `#pause` right after the marker goes before the opening, which then appears with the solution. Done before
-/// Touying handles the `#pause`.
+/// line too, in a block that goes with them to the next page. A marker after a `#set` or a `#show` of the body is
+/// found in the piece that the rule wraps. A `#pause` right after the marker goes before the opening, which then
+/// appears with the solution. Done before Touying handles the `#pause`.
 /// -> any
 #let _split-solution(
   /// A body of the slide. -> any
   body,
+  /// Whether something shows before this body in the slide (it is the part of a body after a `#set`). -> bool
+  after: false,
 ) = {
-  if type(body) != content or not body.has("children") { return body }
+  if type(body) != content { return body }
+  // a `#set` or a `#show` before the marker wraps the rest of the body, with the marker, in a piece of its own: the
+  // solution opens inside it, under its rules
+  if body.func() == _styled { return _styled(_split-solution(body.child, after: after), body.styles) }
+  if not body.has("children") { return body }
   let ch = body.children
   let i = ch.position(c => _solution-marker(c) != none)
-  if i == none { return body }
+  if i == none {
+    let j = ch.position(c => c.func() == _styled and _has-marker(c))
+    if j == none { return body }
+    let shown = after or not ch.slice(0, j).all(c => c.func() in ([ ].func(), parbreak, metadata))
+    return (ch.slice(0, j) + (_split-solution(ch.at(j), after: shown),) + ch.slice(j + 1)).join()
+  }
   let (word, sep) = _solution-marker(ch.at(i))
   let head = ch.slice(0, i)
   let rest = ch.slice(i + 1)
@@ -274,7 +293,7 @@
     rest = rest.slice(1)
   }
   // nothing before the marker but spaces and markers (a continuation after `---`): no line to separate
-  let alone = head.all(c => c.func() in ([ ].func(), parbreak, metadata))
+  let alone = not after and head.all(c => c.func() in ([ ].func(), parbreak, metadata))
   let start = _solution-start(rest)
   if start == "list" and not blank { rest = _list-gap(rest) }
   let opening = (_solution-head(word, line: not alone, sep: sep, alone: blank or start != none),) + if blank { (parbreak(),) } else { () }
