@@ -322,7 +322,7 @@ As outras unidades seguem igual. Uma unidade em duas páginas, como a VI de Sina
 
 ### Cronograma previsto
 
-Uma linha por unidade, prova e seminário, com o período, os encontros, as aulas e a carga horária, e o total. A tabela fica no corpo e continua na página seguinte, com o cabeçalho repetido: em Sinais e Sistemas, 3 páginas. O `deck.schedule` dá erro se os encontros não somam a carga horária do plano.
+Uma linha por unidade, prova e seminário, com o período, os encontros, as aulas e a carga horária, e o total. A tabela fica no corpo, fora do `#figure`, e continua na página seguinte, com o cabeçalho repetido: em Sinais e Sistemas, 3 páginas. O `deck.schedule` dá erro se os encontros não somam a carga horária do plano.
 
 ```typ
 == Cronograma previsto
@@ -353,7 +353,7 @@ Uma linha por unidade, prova e seminário, com o período, os encontros, as aula
 ---
 
 #v(1fr)
-#align(center, box(width: 50%, figure(image("assets/livros/lathi.jpg", height: 10em), caption: plano.bibliography.main.at(2))))
+#pad(x: 25%, figure(image("assets/livros/lathi.jpg", height: 10em), caption: plano.bibliography.main.at(2)))
 #v(1fr)
 
 ---

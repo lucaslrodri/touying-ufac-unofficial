@@ -64,7 +64,7 @@ Toda figura feita em Typst é um arquivo seu, em `figures/<tipo>/<nome>.typ`: `g
 Uma célula de 2,5 Ah descarrega a 0,75 A por 120 min.
 ```
 
-Com legenda, `#figure(include "figures/diagrams/ensaio.typ", caption: [..])`. Todo float (figura, imagem, tabela) entra num `#figure`, com ou sem legenda; nunca `#align(center, ..)`. O mesmo arquivo pode entrar em vários slides.
+Com legenda, `#figure(include "figures/diagrams/ensaio.typ", caption: [..])`. No corpo do slide, toda figura, imagem ou tabela entra num `#figure`, com ou sem legenda, e nunca num `#align(center, ..)`; ficam fora a imagem do quadro da Parte, a de uma coluna de `cols` ou `grid`, a do `#ending-slide` e a tabela que continua sozinha na página seguinte (Tabelas, abaixo). O mesmo arquivo pode entrar em vários slides.
 
 - O arquivo importa o que usa: o tema (`colors`), o pacote do desenho e, se houver, a função grande do `header.typ`, pelo nome.
 - É só a figura: o texto que diz o que olhar e a legenda ficam no slide.
@@ -336,7 +336,7 @@ A mesma cor tem o mesmo papel no deck todo: se o método proposto é azul no gr�
 ))
 ```
 
-- A tabela vai num `#figure`, como todo float, e a `#figure` não quebra de página: uma tabela longa (um cronograma) se divide com `---`, com o cabeçalho repetido em cada parte; a letra nunca diminui. Para comparar dois casos, prefira duas `emph-box` lado a lado.
+- A tabela vai num `#figure`, que não quebra de página. A tabela que não cabe numa página ou se divide com `---`, num `#figure` em cada parte, com o cabeçalho repetido, ou fica fora do `#figure` e continua sozinha na página seguinte, com o cabeçalho repetido, como o cronograma de `deck.schedule` na apresentação do curso. A letra nunca diminui. Para comparar dois casos, prefira duas `emph-box` lado a lado.
 - No acadêmico, a tabela do texto não entra inteira: só as linhas e colunas que sustentam a mensagem do slide, com a linha do método proposto em destaque (regra 1). A tabela completa vai para a reserva. Os números são os do texto, com a mesma unidade e o mesmo arredondamento (regra Acadêmico 1).
 
 ## 6. Figuras, fotos e créditos

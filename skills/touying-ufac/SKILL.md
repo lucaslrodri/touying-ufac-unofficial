@@ -97,7 +97,7 @@ Acadêmico, uma pasta por apresentação (`templates/academico/`):
 └── assets/             fotos e capturas
 ```
 
-Todo float (figura de `figures/`, imagem, tabela) entra num `#figure`, com `caption: [..]` se houver legenda: `#figure(include "figures/graphs/soc.typ")`, `#figure(image("assets/foto.jpg", height: 8em), caption: [..])`, `#figure(table(..))`. Nunca `#align(center, ..)` para centralizar um float. Uma figura entra no slide pelo arquivo dela. O arquivo importa o que usa (o tema, o lilaq, o zap) e lê os dados por caminho absoluto a partir da raiz da compilação: `/data/soc.csv` no acadêmico, `/data/<disciplina>-plano.json` na aula; os arquivos do próprio deck da aula, por `../../` (`../../header.typ`). O estilo do zap e o exemplo de cada circuito estão em `templates/circuitos/`.
+No corpo de um slide `==`, toda figura, imagem ou tabela entra num `#figure`, com `caption: [..]` se houver legenda, e nunca num `#align(center, ..)`: `#figure(include "figures/graphs/soc.typ")`, `#figure(image("assets/fotos/sol.jpg", height: 8em), caption: [..])`, `#figure(table(..))`. Ficam fora do `#figure` a imagem do quadro de uma Parte (`=`), a de uma coluna de `cols` ou `grid`, a do corpo do `#ending-slide` e a tabela que continua sozinha na página seguinte, como o cronograma de `deck.schedule`, porque o `#figure` não quebra de página. Uma figura feita em Typst entra no slide pelo arquivo dela. O arquivo importa o que usa (o tema, o lilaq, o zap) e lê os dados por caminho absoluto a partir da raiz da compilação: `/data/soc.csv` no acadêmico, `/data/<disciplina>-plano.json` na aula; os arquivos do próprio deck da aula, por `../../` (`../../header.typ`). O estilo do zap e o exemplo de cada circuito estão em `templates/circuitos/`.
 
 ## Créditos e referências
 
