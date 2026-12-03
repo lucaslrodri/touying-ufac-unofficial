@@ -9,6 +9,7 @@ This file describes the development environment of the theme: the tools, the fol
 | [Typst](https://typst.app/) ≥ 0.15 | compiling the decks, the manual and the README pictures (the package itself works from the `compiler` of `typst.toml`) |
 | [Tytanic](https://typst-community.github.io/tytanic/) 0.4.1 (`tt`) | the test suite ([tests/README.md](tests/README.md)) |
 | [gotpm](https://github.com/npikall/gotpm) 0.8.0 | installing the package into Typst's package directory, and publishing it |
+| Python 3 and [Poppler](https://poppler.freedesktop.org/) (`pdftotext`, `pdfinfo`) | the checker of the skill and its test, in `scripts/local.sh` |
 | [tinymist](https://github.com/Myriad-Dreamin/tinymist) CLI (optional) | `scripts/lock.sh`, for the editor |
 | [act](https://github.com/nektos/act) and Docker (optional) | running the GitHub workflows on this machine, and the checker of typst/packages |
 
@@ -76,7 +77,7 @@ sh scripts/report.sh                                       # tests/report.pdf: e
 
 Run directly, `tt` needs the name `@preview/touying-ufac-unofficial:<version>` in the tests that include the decks: `scripts/with-preview.sh` gives it, or, for a whole terminal session, `export TYPST_PACKAGE_PATH=$(mktemp -d) && gotpm install -e -n preview`. In VS Code, the tasks of `.vscode/tasks.json` and the Testing view run `tt` through the script.
 
-`scripts/local.sh` runs the suite, compiles the template, the example decks and `docs/readme/gallery.typ`, assembles the package and checks that gotpm would publish the same files, compiles the templates of the skill (`skills/touying-ufac/templates/`) and runs the checker of the skill on them, with its test (it needs Python 3 and Poppler), checks the error messages and checks that the README is in step with the decks; it needs gotpm. It is the pre-commit hook (`.githooks/pre-commit`): a failure aborts the commit, and `git commit --no-verify` skips it. It uses `fonts/` as the CI does when that folder exists, else the installed fonts, and it checks the working copy, not only what is staged. Git does not version its configuration, so the `git config` line above is needed once in every clone.
+`scripts/local.sh` runs the suite, compiles the template, the example decks and `docs/readme/gallery.typ`, assembles the package and checks that gotpm would publish the same files, compiles the templates of the skill (`skills/touying-ufac/templates/`) and runs the checker of the skill on them, with its test, checks the error messages and checks that the README is in step with the decks; it needs gotpm. It is the pre-commit hook (`.githooks/pre-commit`): a failure aborts the commit, and `git commit --no-verify` skips it. It uses `fonts/` as the CI does when that folder exists, else the installed fonts, and it checks the working copy, not only what is staged. Git does not version its configuration, so the `git config` line above is needed once in every clone.
 
 ## Building
 

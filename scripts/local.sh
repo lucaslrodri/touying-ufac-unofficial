@@ -1,6 +1,6 @@
 #!/bin/sh
-# Runs on this machine, without Docker, what .github/workflows/tests.yml runs on the CI (act, in CONTRIBUTING.md, runs
-# the workflows themselves): the Tytanic suite; the template, the example decks and the deck of the README pictures
+# Runs on this machine, without Docker, what .github/workflows/tests.yml runs on the CI, and more (act, in
+# CONTRIBUTING.md, runs the workflows themselves): the Tytanic suite; the template, the example decks and the deck of the README pictures
 # (docs/readme/gallery.typ); the packaging into a temporary folder, which checks the list of published files and the
 # version of every import, and that gotpm would publish the same files (the offline part of `package.sh --check`); the
 # templates of the skill (skills/touying-ufac/templates/), with the checker of the skill on them, and the test of the
@@ -25,6 +25,9 @@ fail() {
 command -v tt > /dev/null || fail "tt (Tytanic) is not installed"
 command -v typst > /dev/null || fail "typst is not installed"
 command -v gotpm > /dev/null || fail "gotpm is not installed"
+command -v python3 > /dev/null || fail "python3 is not installed (the checker of the skill)"
+command -v pdftotext > /dev/null && command -v pdfinfo > /dev/null ||
+  fail "pdftotext and pdfinfo (Poppler) are not installed (the checker of the skill)"
 
 # As the CI (only fonts/ and the embedded fonts) when scripts/fonts.sh has downloaded fonts/, else the installed fonts.
 if [ -d fonts ]; then
