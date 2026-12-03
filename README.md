@@ -250,8 +250,9 @@ $ overline(x) = 20 "min", quad s = sqrt((100 + 25 + 0 + 25 + 100) / 4) approx 7.
 
 ````typst
 // Example deck of the touying-ufac-unofficial theme: the defense of an undergraduate thesis (`flavor: "tcc"`), with
-// the student and the advisors under their labels, the cover style "gradient", the tag of the work on the cover, a
-// picture on a section slide and a figure on an ordinary slide (park.svg and song.svg sit next to this file: use yours).
+// the student and the advisors under their labels, the cover style "gradient", the tag of the work on the cover,
+// a picture on a section slide and a figure on an ordinary slide (park.svg and song.svg sit next to this file:
+// use your own).
 #import "@preview/touying:0.7.4": *
 #import "@preview/touying-ufac-unofficial:0.4.0": *
 

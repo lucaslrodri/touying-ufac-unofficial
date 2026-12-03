@@ -60,8 +60,8 @@
   let tops = query(metadata.where(value: _flow-top-mark)).filter(m => m.location().page() == here().page())
   let top = if tops.len() > 0 { tops.last().location().position().y } else {
     let t = if type(page.margin) == dictionary { page.margin.at("top", default: none) }
-    if type(t) == relative and t.ratio == 0% { t.length.to-absolute() } else if type(t) == length { t.to-absolute() } else {
-      return false }
+    if type(t) == relative and t.ratio == 0% { t.length.to-absolute() }
+    else if type(t) == length { t.to-absolute() } else { return false }
   }
   here().position().y <= top + 1pt
 }
@@ -418,7 +418,8 @@
     text(fill: _box-ink(c), weight: "bold", numbering(patterns.at(calc.min(d, patterns.len()) - 1), nums.at(-1)))
   }
   set enum(full: true, numbering: num(("1.", "a)", "i.")))
-  // the alternative order of `#set enum(numbering: "a)")`, which the theme rebuilds in blue
+  // the alternative order of `#set enum(numbering: "a)")`, which the theme rebuilds in blue elsewhere: here in the color
+  // of the item
   show enum.where(numbering: "a)"): it => { let f = it.fields(); let ch = f.remove("children"); enum(..f, full: true, numbering: num(("a)", "i.", "1.")), ..ch) }
   _in-box(_box-ink(c), body)
 }

@@ -364,8 +364,8 @@
   }
 }
 
-/// Quotation box: a vertical bar on the left. Typst's `#quote(attribution: [Author])[…]` is shown as a `quote-box`
-/// too, with the attribution on the right.
+/// Quotation box: a vertical bar on the left. Typst's `#quote[…]` is shown as a `quote-box` too, on lines of its own
+/// even inside a sentence, with `attribution: [Author]` on the right.
 ///
 /// ```example
 /// #quote-box(color: colors.primary)[
