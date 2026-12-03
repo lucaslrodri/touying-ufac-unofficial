@@ -64,7 +64,7 @@ Toda figura feita em Typst é um arquivo seu, em `figures/<tipo>/<nome>.typ`: `g
 Uma célula de 2,5 Ah descarrega a 0,75 A por 120 min.
 ```
 
-Com legenda, `#figure(include "figures/diagrams/ensaio.typ", caption: [..])`. No corpo do slide, toda figura, imagem ou tabela entra num `#figure`, com ou sem legenda, e nunca num `#align(center, ..)`; ficam fora a imagem do quadro da Parte, a de uma coluna de `cols` ou `grid`, a do `#ending-slide` e a tabela que continua sozinha na página seguinte (Tabelas, abaixo); o verificador aponta FIGURA_ALINHADA. O mesmo arquivo pode entrar em vários slides.
+Com legenda, `#figure(include "figures/diagrams/ensaio.typ", caption: [..])`. No corpo do slide, toda figura, imagem ou tabela entra num `#figure`, com ou sem legenda, e nunca num `#align(center, ..)`; o verificador aponta FIGURA_ALINHADA. A regra não vale para a imagem do quadro da Parte nem para a do `#ending-slide`; numa coluna de `cols` ou `grid`, a imagem pode ir sem `#figure` (com legenda, num `#figure`); a tabela que continua sozinha na página seguinte fica fora do `#figure` (Tabelas, abaixo). O mesmo arquivo pode entrar em vários slides.
 
 - O arquivo importa o que usa: o tema (`colors`), o pacote do desenho e, se houver, a função grande do `header.typ`, pelo nome.
 - É só a figura: o texto que diz o que olhar e a legenda ficam no slide.

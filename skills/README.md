@@ -11,7 +11,7 @@ The skill has two modes, which share the common rules (little per slide, never a
 
 The agent picks the mode from the request, or from the `flavor` of an existing deck. Both modes lay out a deck the same way: each figure made in Typst in its own file under `figures/` (`graphs/`, `diagrams/`, `drawings/`, `circuits/`), the data in `data/`, the images in `assets/` and the large helper functions in the `header.typ` of the deck (in lectures, also what several decks of a course share, such as the plan of the course and the style of the graphs: each deck carries its own copy, and there is no `common.typ`).
 
-To install it, copy the folder into the skills folder of the agent: for Claude Code, `cp -R skills/touying-ufac ~/.claude/skills/`, or into `.claude/skills/` in a project. It replaces the two skills of before, `touying-ufac-lectures` and `touying-ufac-academic`: remove them if they are installed.
+To install it, copy the folder into the skills folder of the agent: for Claude Code, `cp -R skills/touying-ufac ~/.claude/skills/`, or into `.claude/skills/` in a project.
 
 It needs the theme 0.4.0 (before it reaches Typst Universe, the development version as a local package: the `SKILL.md` says how), Typst, Python 3, and `pdftotext` and `pdfinfo` (Poppler) for the checker and the contact sheet. The slides that present a course, in the lectures mode, also read the plan of the course with the `ufac-syllabus` package, installed as `@local/ufac-syllabus:0.0.3`.
 
