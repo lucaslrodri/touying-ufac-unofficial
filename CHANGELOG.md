@@ -13,6 +13,11 @@ New:
 - The skill for AI agents (`skills/touying-ufac/`) writes questions (`<question>`, `#question-slide`), puts the figures, images and tables of the body of a slide in a `#figure`, and has no `common.typ`: what several decks of a subject share goes into the `header.typ` of each deck.
 - The code blocks know the languages most used in engineering, each with its logo in the pill: besides Python, MATLAB, Typst, Bash and Shell, now C, C++, Arduino (`ino`), Rust, Fortran, R, Assembly (also x86, ARM and RISC-V), VHDL, Verilog, SystemVerilog, LaTeX, Lean, Markdown, HTML, JavaScript, TypeScript and OpenSCAD, `m` for MATLAB and `shell` for Shell. A console session (`console`) goes in the gray box of the output, as "Console" / "Consola". For other languages, the deck passes the dictionary of the codly-languages package to `ufac-theme(code-languages:)`, and its logos come out at the height of the theme's (see *More languages: codly-languages* in the manual).
 
+Fixed:
+
+- A `===` inside a box, a column, a callout or a `#[ ]` with a `#set` stays in the flow: it is no longer repeated on the pages that continue the slide, nor shown there in place of the `===` of the slide, as the manual said.
+- The dashed line and the word of a solution ("Solution.", "Answer.") go with the figure, table or other block after them to the next page when it does not fit, instead of staying alone at the bottom of the page.
+
 ## 0.3.0
 
 Breaking changes, and how to move a 0.2.0 deck:
