@@ -39,7 +39,8 @@
 // which is trimmed at the start of the cell. The header keeps the height of the pill on every page, hidden on the
 // first one, where the body cell is pulled up by that height: the grid reserves the room of the header from its first
 // page, so a header empty there let the continuation pages run into the footer. Only top-level `===` are handled: a
-// subtitle nested in `#[ ]`, a column or a box still renders in flow, without repetition.
+// subtitle nested in a `#[ ]` with a `#set`, a column or a box renders in flow, and `_current-subtitle` never takes it
+// (it reads the marker of a top-level `===`).
 #let _seg-mark = "ufac-subtitle-segment"
 #let _seg-body-mark = "ufac-subtitle-segment-body"
 /// True when the header of a subtitle grid is laid out on a later page than the start of its own body cell.
@@ -85,12 +86,12 @@
     let items = { for c in seg.items { c } }
     if seg.head == none {
       if utils.trim(seg.items).len() > 0 {
-        let current() = { let h = _current-subtitle(skip: own); if h != none { h.body } }
-        _subtitle-grid(current, { context { let h = _current-subtitle(skip: own); if h != none { block(below: 1em, _subtitle-pill(h.body)) } }; items })
+        let current() = _current-subtitle(skip: own)
+        _subtitle-grid(current, { context { let t = _current-subtitle(skip: own); if t != none { block(below: 1em, _subtitle-pill(t)) } }; items })
       }
     } else {
       v(1.44em, weak: true)
-      _subtitle-grid(() => seg.head.body, { seg.head; items })
+      _subtitle-grid(() => seg.head.body, { [#metadata(seg.head.body)<ufac-top-subtitle>]; seg.head; items })
     }
   }
 }

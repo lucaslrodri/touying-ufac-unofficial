@@ -482,8 +482,13 @@
 }
 
 // ---------- current subtitle (level-3 heading, repeated after `---`) ----------
-/// Last level-3 heading between the current `==` and `here()`, or `none`. A `---` continuation has no `==` of its own,
-/// so its current `==` is the one of the slide it continues; a new `==` with the same title is a new slide.
+/// The label of the marker that `_with-running-subtitles` puts before each top-level `===` of a slide, with its body:
+/// a `===` nested in a `#[ ]` with a `#set`, a column or a box has no marker, so it is never taken for the current
+/// subtitle. The label is written as is where the marker is placed (`src/ufac.typ`): only markup attaches a label.
+#let _top-subtitle = <ufac-top-subtitle>
+/// Body of the last top-level level-3 heading between the current `==` and `here()`, or `none`. A `---` continuation
+/// has no `==` of its own, so its current `==` is the one of the slide it continues; a new `==` with the same title is
+/// a new slide.
 /// -> content | none
 #let _current-subtitle(
   /// Subtitle bodies declared by the slide that is asking, to be ignored. -> array
@@ -494,7 +499,7 @@
   let start = h2s.last().location()
   // `skip`: subtitles declared by the slide that is asking. With `#pause`, the earlier subpages of the same slide
   // come before `here()` and would otherwise be taken for a subtitle carried over from a previous `---` page.
-  let h3s = query(heading.where(level: 3).after(start).before(here())).filter(h => h.body not in skip)
+  let h3s = query(selector(_top-subtitle).after(start).before(here())).map(m => m.value).filter(b => b not in skip)
   if h3s.len() > 0 { h3s.last() }
 }
 

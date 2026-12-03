@@ -250,8 +250,8 @@ with the same header (the number in the footer counts the pages); a long content
 #slide-example("heading", pages: (1, 2))
 
 The `===` subtitle is repeated on the pages that continue the slide, unless the continuation starts with another
-`===`; that holds for `---`, `#pagebreak()` and a content that overflows. Only a top-level `===` is repeated: inside
-`#[ ]`, a column or a box, the pill stays in the flow.
+`===`; that holds for `---`, `#pagebreak()` and a content that overflows. Only a top-level `===` is repeated: inside a
+`#[ ]` with a `#set`, a column, a box or a callout, the pill stays in the flow.
 
 #slide-example("subtitle", pages: (1, 2))
 

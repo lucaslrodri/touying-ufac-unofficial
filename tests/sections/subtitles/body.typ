@@ -34,3 +34,31 @@ Text below the pill.
 
 == Same title
 A new slide with the title of the slide before: the pill of that slide is not repeated, as on any new slide.
+
+== A pill in a box
+#emph-box[=== The pill of the box]
+
+---
+
+Continuation: no pill above, since the pill of the box stays in its box.
+
+== A pill in a column and in a callout
+=== The pill of the slide
+#cols[=== The pill of the column][Right]
+#tip[=== The pill of the callout]
+
+---
+
+Continuation: the pill of the slide above, not the pill of the column nor that of the callout.
+
+== A pill in brackets with a set rule
+=== The pill of the slide
+#[
+  #set text(size: .8em)
+  === The small pill
+  Small text.
+]
+
+---
+
+Continuation: the pill of the slide above, in its size.
