@@ -250,7 +250,8 @@ $ overline(x) = 20 "min", quad s = sqrt((100 + 25 + 0 + 25 + 100) / 4) approx 7.
 
 ````typst
 // Example deck of the touying-ufac-unofficial theme: the defense of an undergraduate thesis (`flavor: "tcc"`), with
-// the student and the advisors under their labels, the cover style "gradient" and the tag of the work on the cover.
+// the student and the advisors under their labels, the cover style "gradient", the tag of the work on the cover, and a
+// figure in a section and on a slide.
 #import "@preview/touying:0.7.4": *
 #import "@preview/touying-ufac-unofficial:0.4.0": *
 
@@ -287,6 +288,7 @@ $ overline(x) = 20 "min", quad s = sqrt((100 + 25 + 0 + 25 + 100) / 4) approx 7.
 ]
 
 = Method
+#image("park.svg")
 
 == The recordings
 #table(columns: 3, table.header([Set], [Recordings], [Accuracy]),
@@ -296,6 +298,16 @@ $ overline(x) = 20 "min", quad s = sqrt((100 + 25 + 0 + 25 + 100) / 4) approx 7.
 )
 
 #note[The accuracy is the share of recordings named right (0 to 1).]
+
+== A song, as the program sees it
+#cols[
+  -> The recording becomes a spectrogram
+  -> Each syllable is a mark: time across, pitch up
+  -> The classifier learns the marks of each species
+][
+  // a figure on a slide takes a height, so that it fits with its caption
+  #figure(image("song.svg", height: 60%), caption: [The song of a great kiskadee.])
+]
 
 = Conclusion
 
