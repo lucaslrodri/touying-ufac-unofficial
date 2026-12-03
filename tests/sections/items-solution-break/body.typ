@@ -21,7 +21,7 @@ The same with `#pause` before `#solution`: the line, the word and the figure app
 #figure(image("../../logo.svg", height: 9em), caption: [The figure goes to the next page with the line and "Solution.".])
 
 == The word before a long table <question>
-The statement fills the page but for a line, so not even the header of the table fits below it. The statement fills the page but for a line, so not even the header of the table fits below it. The statement fills the page but for a line, so not even the header of the table fits below it. The statement fills the page but for a line, so not even the header of the table fits below it. The statement fills the page but for a line, so not even the header of the table fits below it. The statement fills the page but for a line, so not even the header of the table fits below it. The statement fills the page but for a line.
+The statement leaves no room for the word with the header and the first row of the table below it. The statement leaves no room for the word with the header and the first row of the table below it. The statement leaves no room for the word with the header and the first row of the table below it. The statement leaves no room for the word with the header and the first row of the table below it. The statement leaves no room for the word with the header and the first row of the table below it. The statement leaves no room for the word with the header and the first row of the table below it. The statement leaves no room for them.
 
 #answer
 #table(
@@ -29,3 +29,9 @@ The statement fills the page but for a line, so not even the header of the table
   table.header([Day], [Tide]),
   [1], [High at 6:10], [2], [High at 6:35], [3], [High at 7:00], [4], [High at 7:25],
 )
+
+== The word before a box that does not fit <example>
+The statement leaves no room for the word with the box of the solution below it. The statement leaves no room for the word with the box of the solution below it. The statement leaves no room for the word with the box of the solution below it. The statement leaves no room for the word with the box of the solution below it. The statement leaves no room for the word with the box of the solution below it. The statement leaves no room for the word with the box of the solution below it. The statement leaves no room for the word with the box of the solution below it.
+
+#solution
+#emph-box(title: [Boiling point])[The box goes to the next page with the line and "Solution.".]
