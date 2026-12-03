@@ -8,7 +8,7 @@ Todo circuito é desenhado com o zap (regra 4), nunca com CeTZ à mão nem como 
 |---|---|
 | o estilo (`zap-ufac`) e as funções `tensao`, `corrente` e `regiao` | no `header.typ` do deck; na aula, se vários decks da disciplina têm circuitos, cada um leva a sua cópia |
 | cada circuito | num arquivo em `figures/circuits/<nome>.typ`, que importa o zap e o que usa do estilo |
-| o slide | só inclui o arquivo: `#align(center, include "figures/circuits/rc-serie.typ")` |
+| o slide | só inclui o arquivo: `#figure(include "figures/circuits/rc-serie.typ")` |
 
 - Para começar, copie `templates/circuitos/header.typ` para a pasta do deck. Se o deck já tem um `header.typ`, copie para ele os dois imports e as quatro funções.
 - O deck não importa o zap nem o estilo: só o arquivo do circuito os usa.
@@ -141,7 +141,7 @@ E o slide:
 
 ```typ
 == Circuito RC série
-#align(center, include "figures/circuits/rc-serie.typ")
+#figure(include "figures/circuits/rc-serie.typ")
 ```
 
 Com legenda, `#figure(include "figures/circuits/rc-serie.typ", caption: [O circuito RC série])`.

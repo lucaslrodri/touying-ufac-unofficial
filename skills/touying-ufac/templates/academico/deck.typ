@@ -59,7 +59,7 @@
 
 // o método como fluxo: um arquivo em figures/diagrams/, incluído no slide
 == O ensaio em três etapas
-#align(center, include "figures/diagrams/ensaio.typ")
+#figure(include "figures/diagrams/ensaio.typ")
 
 Uma célula de 2,5 Ah descarrega a 0,75 A por 120 min; a tensão e a corrente são medidas a cada segundo.
 
@@ -74,13 +74,13 @@ Uma célula de 2,5 Ah descarrega a 0,75 A por 120 min; a tensão e a corrente s�
 
 // resultado: o título diz o achado; a figura, num arquivo que lê data/soc.csv, é a evidência
 == O filtro de Kalman fica a menos de 1% da referência
-#align(center, include "figures/graphs/soc.typ")
+#figure(include "figures/graphs/soc.typ")
 
 A maior distância do Kalman à referência foi de 0,6%.
 
 // a tabela do texto, só com as linhas que sustentam a mensagem; a linha do método proposto em destaque
 == Em 120 min, a contagem erra 5,3% e o Kalman, 0,5%
-#align(center, table(columns: 3,
+#figure(table(columns: 3,
   table.header([Método], [Erro máximo], [Erro em 120 min]),
   [Contagem de Coulomb], [5,3%], [5,3%],
   table.cell(fill: colors.secondary-lighter)[*Filtro de Kalman*],

@@ -1103,7 +1103,7 @@ def verificar_figuras_no_slide(fonte, ach):
             vistas.add(ln)
             ach.add("REVISAR", "FIGURA_NO_DECK", fonte.onde(ln, True),
                     f"{nome} no arquivo do slide: a figura vai para figures/{tipo}/<nome>.typ e entra no slide com "
-                    f'#align(center, include "figures/{tipo}/<nome>.typ") ou #figure(include .., caption: [..]).',
+                    f'#figure(include "figures/{tipo}/<nome>.typ"), com caption: [..] se houver legenda.',
                     fonte.trecho(ln))
 
 

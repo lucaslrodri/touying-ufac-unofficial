@@ -53,7 +53,7 @@ $ p = v^2 / R = 4 "W" quad => quad E = p dot 3 "s" = 12 "J" $
 == Pulso retangular <example-pulso>
 Calcule $E_infinity$ de $x(t) = 3$ para $-1 <= t <= 1$ e $x(t) = 0$ fora.
 
-#align(center, include "figures/graphs/pulso.typ")
+#figure(include "figures/graphs/pulso.typ")
 
 ---
 
@@ -64,7 +64,7 @@ $ E_infinity = integral_(-1)^1 3^2 dif t = 9 dot 2 = 18 $
 == Exponencial decrescente <question-exponencial>
 Calcule $E_infinity$ de $x(t) = e^(-t) u(t)$. Mostre cada passo.
 
-#align(center, include "figures/graphs/exponencial.typ")
+#figure(include "figures/graphs/exponencial.typ")
 
 ---
 

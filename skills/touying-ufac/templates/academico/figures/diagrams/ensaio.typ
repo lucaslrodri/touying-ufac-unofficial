@@ -1,5 +1,5 @@
 // O método como fluxo (fletcher), nas cores do tema. Incluído no slide com
-// `#align(center, include "figures/diagrams/ensaio.typ")`.
+// `#figure(include "figures/diagrams/ensaio.typ")`.
 #import "@preview/touying-ufac-unofficial:0.4.0": colors
 #import "@preview/fletcher:0.5.8" as fletcher: diagram, node, edge
 

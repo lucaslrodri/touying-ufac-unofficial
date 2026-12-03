@@ -14,7 +14,7 @@
 //        acadêmico (a raiz é a pasta da apresentação):  #import "/header.typ": zap-ufac, tensao, corrente
 //        aula (a raiz é a pasta da disciplina):          #import "../../header.typ": zap-ufac, tensao, corrente
 //   3. No slide, o circuito entra pelo arquivo:
-//        #align(center, include "figures/circuits/rc-serie.typ")
+//        #figure(include "figures/circuits/rc-serie.typ")
 //
 // Compile desta pasta, que é a raiz: typst compile circuitos-zap.typ
 
@@ -31,16 +31,16 @@
 )
 
 == Circuito RC série
-#align(center, include "figures/circuits/rc-serie.typ")
+#figure(include "figures/circuits/rc-serie.typ")
 
 == Divisor de tensão
-#align(center, include "figures/circuits/divisor-de-tensao.typ")
+#figure(include "figures/circuits/divisor-de-tensao.typ")
 
 == Equivalente de Norton
-#align(center, include "figures/circuits/equivalente-de-norton.typ")
+#figure(include "figures/circuits/equivalente-de-norton.typ")
 
 == Amplificador inversor
-#align(center, include "figures/circuits/amplificador-inversor.typ")
+#figure(include "figures/circuits/amplificador-inversor.typ")
 
 // circuito ao lado de um gráfico: o circuito com length: 1.3cm, o gráfico com width: 100% da coluna
 == Resposta do RC à rampa
@@ -51,4 +51,4 @@
 ]
 
 == Destaque de um componente
-#align(center, include "figures/circuits/rl-destaque.typ")
+#figure(include "figures/circuits/rl-destaque.typ")

@@ -59,12 +59,12 @@ Toda figura feita em Typst é um arquivo seu, em `figures/<tipo>/<nome>.typ`: `g
 
 ```typ
 == O ensaio em três etapas
-#align(center, include "figures/diagrams/ensaio.typ")
+#figure(include "figures/diagrams/ensaio.typ")
 
 Uma célula de 2,5 Ah descarrega a 0,75 A por 120 min.
 ```
 
-Com legenda, `#figure(include "figures/diagrams/ensaio.typ", caption: [..])`. O mesmo arquivo pode entrar em vários slides.
+Com legenda, `#figure(include "figures/diagrams/ensaio.typ", caption: [..])`. Todo float (figura, imagem, tabela) entra num `#figure`, com ou sem legenda; nunca `#align(center, ..)`. O mesmo arquivo pode entrar em vários slides.
 
 - O arquivo importa o que usa: o tema (`colors`), o pacote do desenho e, se houver, a função grande do `header.typ`, pelo nome.
 - É só a figura: o texto que diz o que olhar e a legenda ficam no slide.
@@ -327,7 +327,7 @@ A mesma cor tem o mesmo papel no deck todo: se o método proposto é azul no gr�
 ### Tabelas
 
 ```typ
-#align(center, table(columns: 3,
+#figure(table(columns: 3,
   table.header([Método], [Erro máximo], [Erro em 120 min]),
   [Contagem de Coulomb], [5,3%], [5,3%],
   table.cell(fill: colors.secondary-lighter)[*Filtro de Kalman*],
@@ -336,7 +336,7 @@ A mesma cor tem o mesmo papel no deck todo: se o método proposto é azul no gr�
 ))
 ```
 
-- Uma tabela longa (um cronograma) continua na página seguinte com o cabeçalho repetido, ou se divide com `---`; a letra nunca diminui. Para comparar dois casos, prefira duas `emph-box` lado a lado.
+- A tabela vai num `#figure`, como todo float, e a `#figure` não quebra de página: uma tabela longa (um cronograma) se divide com `---`, com o cabeçalho repetido em cada parte; a letra nunca diminui. Para comparar dois casos, prefira duas `emph-box` lado a lado.
 - No acadêmico, a tabela do texto não entra inteira: só as linhas e colunas que sustentam a mensagem do slide, com a linha do método proposto em destaque (regra 1). A tabela completa vai para a reserva. Os números são os do texto, com a mesma unidade e o mesmo arredondamento (regra Acadêmico 1).
 
 ## 6. Figuras, fotos e créditos
@@ -407,7 +407,7 @@ Leia os dados do arquivo do trabalho, nunca copie os números à mão:
 
 ```typ
 == O filtro de Kalman fica a menos de 1% da referência
-#align(center, include "figures/graphs/soc.typ")
+#figure(include "figures/graphs/soc.typ")
 
 A maior distância do Kalman à referência foi de 0,6%.
 ```
