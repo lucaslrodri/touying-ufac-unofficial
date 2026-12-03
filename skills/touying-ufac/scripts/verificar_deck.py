@@ -1205,7 +1205,7 @@ def verificar_icone_na_parte(fonte, slides, ach):
 # (box(radius: 6pt, clip: true, image(..))), com center + horizon (ou horizon + center) e na forma #align(center)[#image(..)], de uma linha
 # para a outra
 RE_ALIGN_FIGURA = re.compile(
-    r"(?<![\w.-])align\(\s*(?:\w+\s*\+\s*)?center\b[^,)\[\n]*(?:,\s*|\)\s*\[\s*#?)(?:box\([^\n]*?)?"
+    r"(?<![\w.-])align\(\s*(?:\w+\s*\+\s*)?center\b[^,)\[\n]*(?:,\s*|\)\s*\[\s*#?)(?:box\([^\n\[\]]*?)?"
     r"(include\b|image\s*\(|table\s*\(|figure\s*\()")
 
 

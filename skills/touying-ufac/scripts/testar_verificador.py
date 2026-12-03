@@ -32,6 +32,7 @@ CASOS = """\
 #figure(include "figures/graphs/soc.typ")
 #pad(x: 25%, figure(image("assets/fotos/a.jpg"), caption: [x]))
 #cols[Texto][#figure(image("assets/fotos/a.jpg"), caption: [x])]
+#cols[#align(center, box(width: 80%)[Texto])][#figure(image("assets/fotos/a.jpg"))]
 #align(center, text(size: 2em)[ok])
 // #align(center, image("assets/fotos/comentario.jpg"))
 
