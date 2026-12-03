@@ -13,7 +13,7 @@
 )
 // --- example ---
 #title-slide[
-  Slides and exercises:
+  Slides and handouts:
   #link("https://example.com/ocean")[
     `example.com/ocean`] \
   Questions: *`author@example.com`*

@@ -671,7 +671,7 @@ example slides and the word of the section slides can also be given one by one (
 
 == Colors <colors>
 
-Five families of seven tones, named after Touying's colors. The light tones serve as fills of highlights and boxes, the
+Five families of seven tones, named after Touying's colors, plus `quaternary`. The light tones serve as fills of highlights and boxes, the
 dark ones as text on white; the tones are derived from the base color, and the neutral family goes from black to white.
 
 #let families = ("primary", "secondary", "tertiary", "quaternary", "neutral")
@@ -755,8 +755,8 @@ with two imports with `*`, the later one wins silently. Import the other package
 == Touying <touying>
 
 The theme leaves the features of Touying alone, and what a `#pause` covers is hidden until its step.
-Both export `alert` and `cols`, and the theme comes after Touying for its own: `#alert` in the color of the box
-around it, and `#cols` with a `divider`.
+Touying and the theme both export `alert` and `cols`; the theme comes after Touying so that its own win: `#alert`
+in the color of the box around it, and `#cols` with a `divider`.
 
 #slide-example("pause", pages: (1, 2, 3))
 
