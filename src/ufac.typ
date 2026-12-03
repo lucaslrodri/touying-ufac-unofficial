@@ -174,11 +174,11 @@
 
 /// What a solution starts with, from the pieces of the body after its marker (spaces, blank lines and what shows
 /// nothing, as the color of an `emph-box`, skipped): `"list"` for a tight list (`-`, `+`, `#arrow-list`: no blank line
-/// before its second item), `"block"` for another block on its own lines (a figure, a table, an image, a box, a list
-/// with blank lines between its items, an equation, a code block, a quote…) or a shorthand of the theme, which opens a
-/// paragraph of its own (`-> item`, `> box`, a lone `>` before an equation, `"quote"` alone, as at the start of a
-/// callout), or `none` for a line of text, which the word opens. `\>` is text, and a term list (`/ Term:`) goes on the
-/// line of the word.
+/// before its second item; `#enum[..]`, `#list[..]` unless `tight: false`), `"block"` for another block on its own
+/// lines (a figure, a table, an image, a box, a list with blank lines between its items, an equation, a code block, a
+/// quote…) or a shorthand of the theme, which opens a paragraph of its own (`-> item`, `> box`, a lone `>` before an
+/// equation, `"quote"` alone, as at the start of a callout), or `none` for a line of text, which the word opens. `\>`
+/// is text, and a term list (`/ Term:`) goes on the line of the word.
 ///
 /// #test(`_solution-start((figure(rect()),)) == "block"`, `_solution-start(([ ], list.item[a])) == "list"`,
 ///   `_solution-start((enum.item[a], [ ], enum.item[b])) == "list"`,
@@ -190,7 +190,8 @@
 ///   `_solution-start((terms.item[a][b],)) == none`, `_solution-start(([>], [ ], [$ x $])) == "block"`,
 ///   `_solution-start(["Quoted."].children) == "block"`, `_solution-start(["Yes", it is.].children) == none`,
 ///   `_solution-start(([#state("s").update(1)#block[x]],)) == "block"`, `_solution-start((layout(s => [x]),)) == "block"`,
-///   `_solution-start((quote(block: true)[x],)) == "block"`, `_solution-start((quote[x],)) == "block"`)
+///   `_solution-start((quote(block: true)[x],)) == "block"`, `_solution-start((quote[x],)) == "block"`,
+///   `_solution-start((enum[a][b],)) == "list"`, `_solution-start((list(tight: false)[a][b],)) == "block"`)
 /// -> str | none
 #let _solution-start(
   /// The pieces of the body after the marker. -> array
@@ -207,6 +208,8 @@
     let wide = next.len() > 1 and next.first().func() == parbreak and _unstyle(next.at(1)).func() == c.func()
     return if wide { "block" } else { "list" }
   }
+  // a list written as a function (`#enum[..][..]`, `#list[..]`): tight unless it says otherwise
+  if c.func() in (list, enum) { return if c.at("tight", default: true) { "list" } else { "block" } }
   // the content of `layout(..)` (an `emph-box` with a title) has an element of its own, not the function `layout`
   // a quote, also inline, is a `quote-box`
   if c.func() in (figure, table, grid, block, layout(_ => none).func(), align, pad, stack, columns, image, rect, square,
@@ -231,7 +234,12 @@
   let gapped = if c.func() == _styled { _styled(_list-gap(_children(c.child)).join(), c.styles) } else {
     // weak, it takes the place of the spacing of the block of the word and of the list's own, as after a paragraph
     (context {
-      let s = if c.func() == enum.item { enum.spacing } else { list.spacing }
+      let numbered = c.func() in (enum, enum.item)
+      // a list written as a function takes its own fields first, then the rules (`set enum(tight: false)`: wide, as
+      // after a paragraph, with no spacing of its own)
+      let own(name, ruled) = if c.func() in (enum, list) and c.has(name) { c.at(name) } else { ruled }
+      if c.func() in (enum, list) and not own("tight", if numbered { enum.tight } else { list.tight }) { return none }
+      let s = own("spacing", if numbered { enum.spacing } else { list.spacing })
       v(if s == auto { par.leading } else { s }, weak: true)
     }) + c
   }
