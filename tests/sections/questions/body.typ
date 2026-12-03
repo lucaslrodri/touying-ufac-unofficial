@@ -53,3 +53,11 @@ Question 1.6.
 
 == A long title that does not fit on the badge of the question, however wide the slide may be <question>
 `== A long title <question>`: Question 1.9; the title shrinks to fit the width of the badge, on one line.
+
+#example-slide(title: [Ch. 4, ex. 7])[
+  `#example-slide(title: [Ch. 4, ex. 7])[..]`: Example 1.6, with `---` inside.
+
+  ---
+
+  Page 2 of example 1.6.
+]

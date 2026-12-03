@@ -35,3 +35,76 @@ The statement leaves no room for the word with the box of the solution below it.
 
 #solution
 #emph-box(title: [Boiling point])[The box goes to the next page with the line and "Solution.".]
+
+== The word before a list that does not fit <question>
+The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. It goes on. It goes on. It goes on. It goes on. It goes on. It goes on. It goes on.
+
+#answer
++ The first item goes to the next page with the line and "Answer.".
++ The second item
+
+== The word before a list of dashes <example>
+The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. It goes on. It goes on. It goes on. It goes on. It goes on. It goes on. It goes on.
+
+#solution
+- The first item goes to the next page with the line and "Solution.".
+- The second item
+
+== The word before an arrow list <example>
+The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. It goes on. It goes on. It goes on. It goes on. It goes on. It goes on. It goes on.
+
+#solution
+#arrow-list[
+  - The first item goes to the next page with the line and "Solution.".
+  - The second item
+]
+
+== The word before a list with its own spacing <question>
+The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. The statement leaves no room for the word with the first item of the list below it. It goes on. It goes on. It goes on. It goes on. It goes on. It goes on. It goes on.
+
+#answer
+#[
+  #set enum(spacing: 1.5em)
+  + The first item goes to the next page with the line and "Answer.".
+  + The second item
+]
+
+== The word before arrows <example>
+The statement leaves no room for the word with the first arrow below it. The statement leaves no room for the word with the first arrow below it. The statement leaves no room for the word with the first arrow below it. The statement leaves no room for the word with the first arrow below it. The statement leaves no room for the word with the first arrow below it. The statement leaves no room for the word with the first arrow below it. The statement leaves no room for the word with the first arrow below it. The statement leaves no room for the word with the first arrow below it. The statement leaves no room for the word with the first arrow below it. It goes on. It goes on. It goes on. It goes on. It goes on. It goes on.
+
+#solution
+-> The first arrow goes to the next page with the line and "Solution.".
+-> The second arrow
+
+== The word before code <example>
+The statement leaves no room for the word with the first line of the code below it. The statement leaves no room for the word with the first line of the code below it. The statement leaves no room for the word with the first line of the code below it. The statement leaves no room for the word with the first line of the code below it. The statement leaves no room for the word with the first line of the code below it. The statement leaves no room for the word with the first line of the code below it. The statement leaves no room for the word with the first line of the code below it. The statement leaves no room for the word with the first line of the code below it. The statement leaves no room for the word with the first line of the code below it. It goes on. It goes on. It goes on. It goes on. It goes on. It goes on.
+
+#solution
+```python
+print("The code goes to the next page")
+print("with the line and the word")
+```
+
+== The word before an equation <example>
+The statement leaves no room for the word with the equation below it. The statement leaves no room for the word with the equation below it. The statement leaves no room for the word with the equation below it. The statement leaves no room for the word with the equation below it. The statement leaves no room for the word with the equation below it. The statement leaves no room for the word with the equation below it. The statement leaves no room for the word with the equation below it. The statement leaves no room for the word with the equation below it. The statement leaves no room for the word with the equation below it. It goes on. It goes on. It goes on. It goes on. It goes on. It goes on.
+
+#solution
+$ P = R I^2 = 40 "W" $
+
+== The word before a > box <question>
+The statement leaves no room for the word with the box below it. The statement leaves no room for the word with the box below it. The statement leaves no room for the word with the box below it. The statement leaves no room for the word with the box below it. The statement leaves no room for the word with the box below it. The statement leaves no room for the word with the box below it. The statement leaves no room for the word with the box below it. The statement leaves no room for the word with the box below it. The statement leaves no room for the word with the box below it. It goes on. It goes on. It goes on. It goes on. It goes on. It goes on.
+
+#answer
+> The box goes to the next page with the line and "Answer.".
+
+== The word before a callout <example>
+The statement leaves no room for the word with the callout below it. The statement leaves no room for the word with the callout below it. The statement leaves no room for the word with the callout below it. The statement leaves no room for the word with the callout below it. The statement leaves no room for the word with the callout below it. The statement leaves no room for the word with the callout below it. The statement leaves no room for the word with the callout below it. The statement leaves no room for the word with the callout below it. The statement leaves no room for the word with the callout below it. It goes on. It goes on. It goes on. It goes on. It goes on. It goes on.
+
+#solution
+#remark[The callout goes to the next page with the line and "Solution.".]
+
+== The word before a quote <question>
+The statement leaves no room for the word with the quote below it. The statement leaves no room for the word with the quote below it. The statement leaves no room for the word with the quote below it. The statement leaves no room for the word with the quote below it. The statement leaves no room for the word with the quote below it. The statement leaves no room for the word with the quote below it. The statement leaves no room for the word with the quote below it. The statement leaves no room for the word with the quote below it. The statement leaves no room for the word with the quote below it. It goes on. It goes on. It goes on. It goes on. It goes on. It goes on.
+
+#answer
+#quote[The quote goes to the next page with the line and "Answer.".]

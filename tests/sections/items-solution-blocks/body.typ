@@ -16,11 +16,11 @@
 - The tide falls.
 
 == A list with its own spacing <question>
-`#answer` and a list inside `#[ ]` with `#set enum(spacing: .9em)`: the list keeps its spacing, also under the word.
+`#answer` and a list inside `#[ ]` with `#set enum(spacing: 1.5em)`: the list keeps its spacing, also under the word.
 
 #answer
 #[
-  #set enum(spacing: .9em)
+  #set enum(spacing: 1.5em)
   + The first part
   + The second part
 ]
@@ -156,3 +156,22 @@ The statement goes on after `---`, where `#answer` and a `+` list open the page.
 #answer
 + The first item
 + The second item
+
+== A quote by its function <example>
+`#solution` and a `#quote` on the next line: the box of the quote under the word.
+
+#solution
+#quote(attribution: [A sailor])[The tide waits for no one.]
+
+== An escaped sign <question>
+`#answer` and `\> text` on the next line: the sign stays as text, on the line of the word.
+
+#answer
+\> 100 °C at sea level.
+
+== A separator with a line break before a list <example>
+`#solution(sep: [:\ ])` and a `-` list on the next line: the list right under "Solution:", without an empty line.
+
+#solution(sep: [:\ ])
+- The tide rises.
+- The tide falls.

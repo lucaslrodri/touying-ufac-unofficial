@@ -21,3 +21,19 @@ Write a program that shows the *amount* of an investment month by month, as in t
   a code block too
   ```
 ]
+
+== Letters first <question>
+`#set enum(numbering: "a)")`: the letters and the numbers under them in the color of the item, as the default numbers.
+
+#set enum(numbering: "a)")
++ Read the capital
+  + and the rate
++ Show the amount
+
+== Letters first <example>
+The same in an example.
+
+#set enum(numbering: "a)")
++ Read the capital
+  + and the rate
++ Show the amount
