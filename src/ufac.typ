@@ -147,20 +147,52 @@
   line: true,
   /// What follows the word. -> str | content
   sep: ".",
+  /// Whether the word is alone on its line (after a blank line, or before a block such as a figure): then it sticks to
+  /// what follows it, and goes with it to the next page instead of staying alone at the bottom of this one. -> bool
+  alone: false,
+  /// Whether a blank line follows the marker, so that the solution is a paragraph after the word. -> bool
+  blank: false,
 ) = {
-  // the line goes 0.5em past the text (1em from the border) on each side: almost from border to border
+  // the line goes 0.5em past the text (1em from the border) on each side: almost from border to border; it sticks to
+  // the word
   if line {
-    context block(above: 0.65em, below: 0.65em, move(dx: -0.5em, std.line(length: 100% + 1em,
+    context block(above: 0.65em, below: 0.65em, sticky: true, move(dx: -0.5em, std.line(length: 100% + 1em,
       stroke: (paint: _current-box-color(colors.primary), thickness: 0.4pt, dash: "dashed"))))
   }
   // after a separator that ends with a line break, no space: it would indent the next line
   let tail = if type(sep) != content { () } else if sep.has("children") { sep.children } else { (sep,) }
   while tail.len() > 0 and tail.last() == [ ] { tail = tail.slice(0, -1) }
   let breaks = tail.len() > 0 and tail.last().func() == linebreak
-  context {
+  let head = context {
     text(weight: "bold", fill: _current-box-color(colors.primary).darken(30%), [#_words(text.lang).at(word)#sep])
     if not breaks { h(0.35em) }
   }
+  // alone, a sticky block in the place of the paragraph it was: next to a block a paragraph adds no spacing of its own
+  // (the line above, a figure or an equation below keep theirs), and before the paragraph that follows a blank line
+  // it is the spacing of a paragraph
+  if alone { context block(above: 0pt, below: if blank { par.spacing } else { 0pt }, sticky: true, head) } else { head }
+}
+
+/// Whether a piece of the body of a slide starts a block of its own (a figure, a table, an image, a box, a list, an
+/// equation or a code block alone on its lines…) rather than a line of text: the word of a solution before it is then
+/// alone on its line. A `>` or a `->` at the start is a box or a list of the theme.
+///
+/// #test(`_starts-block(figure(rect()))`, `_starts-block([- item])`, `_starts-block([$ x $])`,
+///   `not _starts-block([text])`, `not _starts-block([$x$ and more])`, `_starts-block([> quoted])`)
+/// -> bool
+#let _starts-block(
+  /// The first piece of the content after the marker. -> content
+  c,
+) = {
+  let c = _unstyle(c)
+  if c.func() == _seq {
+    let rest = c.children.filter(x => x != [ ] and x.func() != parbreak)
+    return rest.len() > 0 and _starts-block(rest.first())
+  }
+  if c.func() in (figure, table, grid, block, align, pad, stack, columns, place, image, rect, square, circle,
+    ellipse, polygon, curve, list.item, enum.item, terms.item, heading) { return true }
+  if c.func() in (math.equation, raw) { return c.block }
+  _is-text(c) and (c.text == "-" or c.text.starts-with(">"))
 }
 
 /// The body of a question or example with the solution opened at its marker (`#solution`, `#answer`): the opening
@@ -190,7 +222,8 @@
   }
   // nothing before the marker but spaces and markers (a continuation after `---`): no line to separate
   let alone = head.all(c => c.func() in ([ ].func(), parbreak, metadata))
-  let opening = (_solution-head(word, line: not alone, sep: sep),) + if blank { (parbreak(),) } else { () }
+  let own-line = blank or (rest.len() > 0 and _starts-block(rest.first()))
+  let opening = (_solution-head(word, line: not alone, sep: sep, alone: own-line, blank: blank),) + if blank { (parbreak(),) } else { () }
   (head + opening + rest).join()
 }
 
