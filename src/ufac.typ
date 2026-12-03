@@ -370,6 +370,8 @@
     text(fill: _box-ink(c), weight: "bold", numbering(patterns.at(calc.min(d, patterns.len()) - 1), nums.at(-1)))
   }
   set enum(full: true, numbering: num(("1.", "a)", "i.")))
+  // the alternative order of `#set enum(numbering: "a)")`, which the theme rebuilds in blue
+  show enum.where(numbering: "a)"): it => { let f = it.fields(); let ch = f.remove("children"); enum(..f, full: true, numbering: num(("a)", "i.", "1.")), ..ch) }
   _in-box(_box-ink(c), body)
 }
 
