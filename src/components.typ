@@ -375,7 +375,7 @@
 /// ```
 ///
 /// Shorthand: a paragraph made only of `"quoted"` runs, one per line; each run becomes a box and the colors cycle
-/// secondary, primary, quaternary, tertiary. Quotes inside a sentence are left alone.
+/// secondary, primary, quaternary, tertiary. Quotation marks inside a sentence (`"yes"`) stay as text.
 /// -> content
 #let quote-box(
   /// Color of the bar. -> color
