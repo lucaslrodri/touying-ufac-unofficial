@@ -302,7 +302,8 @@ take the color of the item (@context-colors).
 line and "Solution." or "Answer." in bold at the start of the text that follows. The word ends with a period;
 `#answer(sep: ":")` ends it with a colon, and `#solution(sep: [:\ ])` with a colon and a line break, so that the
 solution starts on the next line. With a `#pause` right before or after the marker, the solution appears on the next
-step of the slide (@touying).
+step of the slide (@touying). The marker opens it written in the body of the slide, also inside a `#[ ]` with a rule
+of its own (`#set`, `#show`); inside a column or a box it does nothing.
 
 A blank line after the marker, or a list (`-`, `+`, `->`, `#arrow-list` or the function forms `#list(..)` and
 `#enum(..)`), a `>` box, a quotation (`"text"` or `#quote`), an `emph-box`, a figure, a table, a block equation, a
