@@ -40,3 +40,31 @@ The statement comes first.
 #pause
 #solution
 The solution comes on the next subslide.
+
+== Letters only in the answer <question>
+The statement in text, then `#set enum(numbering: "a)")` right before `#answer`: the line and "Answer." stay, and the answer starts at a).
+
+#set enum(numbering: "a)")
+#answer
++ 4
++ 9
+
+== A rule and the marker in a scope <question>
+`#[ ]` with `#set enum(numbering: "a)")`, `#answer` and the items: the line and "Answer." stay, and the answer starts at a).
+
+#[
+  #set enum(numbering: "a)")
+  #answer
+  + 4
+  + 9
+]
+
+== A break, a rule and the marker <question>
+`---`, then `#set enum(numbering: "a)")` and `#answer`: "Answer." at the top of the next page, without the line, and the answer starts at a).
+
+---
+
+#set enum(numbering: "a)")
+#answer
++ 4
++ 9
