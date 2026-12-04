@@ -96,3 +96,19 @@ The next high tide is at 18:35.
 #pause
 
 The solution starts in a new paragraph, below the word.
+
+== The marker in a column <question>
+`#answer` inside a column of `#cols`: no line and no word, as the marker opens the answer only in the body of the slide.
+
+#cols[The left column.][
+  #answer
+  The right column goes on as text.
+]
+
+== The marker in a box <example>
+`#solution` inside an `#emph-box`: no line and no word.
+
+#emph-box[
+  #solution
+  The box goes on as text.
+]
