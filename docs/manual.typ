@@ -308,8 +308,8 @@ A blank line after the marker, or a list (`-`, `+`, `->`, `#arrow-list` or the f
 `#enum(..)`), a `>` box, a quotation (`"text"` or `#quote`), an `emph-box`, a figure, a table, a block equation, a
 code block or another block (a callout, columns…) right after it, leaves the word alone on its line, with the
 solution under it. Alone on its line, the word
-never ends a page: when what follows does not fit, the word goes with it to the next page. There, as after `---`, the
-dashed line is left out: at the top of a page it has nothing to separate.
+never ends a page: when what follows does not fit, the word goes with it to the next page. There the dashed line is
+left out: at the top of a page it has nothing to separate.
 
 A question or example goes on until a slide of another kind: long content continues on the next page in the same
 box, with the same number, and `---` or `#pagebreak()` breaks the page by hand. `#question-slide` and
