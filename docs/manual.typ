@@ -414,10 +414,10 @@ Consecutive lines starting with `->` become one list with a blue arrow. The list
 blank line; an arrow in the middle of a line and the math arrow are left alone. `#arrow-list[..]` is its function
 form, for items that hold a block or a nested list: the `-` items of its body get the arrow. `#arrow-list(color: ..)`
 gives the arrows another color, and so does `#arrows(color: ..)[..]` for the `->` lines inside it. Bullet lists have
-three levels of yellow markers, and numbered lists are blue and bold: `1.`, `a)`, `i.` by level. `#set enum(numbering: "a)")` starts
-at `a)`. A `#set enum(numbering: ..)` of the whole deck does not reach a question or example, whose numbers take the
-color of the box (@context-colors): one written in the question or example itself does. Only `1.`, `a)` and `i.` are
-colored and bold: another pattern, such as `"(a)"`, is plain, in the color of the text.
+three levels of yellow markers, and numbered lists are blue and bold: `1.`, `a)`, `i.` by level, and
+`#set enum(numbering: "a)")` starts at `a)`. Any other `numbering`, even `"1."` or `"i."`, is plain, in the color of
+the text. In a question or example the numbers take the color of the box (@context-colors), and a
+`#set enum(numbering: ..)` of the whole deck does not reach them: one written in the question or example itself does.
 
 ```example
 -> consequence
