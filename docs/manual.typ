@@ -416,12 +416,12 @@ blank line; an arrow in the middle of a line and the math arrow are left alone. 
 form, for items that hold a block or a nested list: the `-` items of its body get the arrow. `#arrow-list(color: ..)`
 gives the arrows another color, and so does `#arrows(color: ..)[..]` for the `->` lines inside it. Bullet lists have
 three levels of yellow markers, and numbered lists are blue and bold: `1.`, `a)`, `i.` by level, and
-`#set enum(numbering: "a)")` starts at `a)`. Any other `numbering`, even `"1."` or `"i."`, is plain: not bold, in the
+`#set enum(numbering: "a)")` starts at `a)`, then `i.` and `1.`. Any other `numbering`, even `"1."` or `"i."`, is plain: not bold, in the
 color of the text. Under a pattern with one counting symbol (one `1`, `a` or `i`), such as `"1."` or `"(a)"`, a
 subitem shows only its own number, even with `full: true`; a pattern with one symbol per level, such as `"1.1."` or
 `"1.a)"`, shows the numbers of all levels. In a question or example the blue numbers and letters of the theme take the
 color of the box (@context-colors). A `#set enum(numbering: ..)` of the whole deck does not reach a question
-or example; one written in it does, and only `"a)"` is then colored.
+or example; one written in it does, and only `"a)"`, with its levels, is then colored.
 
 ```example
 -> consequence
