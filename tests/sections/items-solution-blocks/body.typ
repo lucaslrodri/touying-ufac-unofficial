@@ -191,3 +191,27 @@ The statement goes on after `---`, where `#answer` and a `+` list open the page.
   - The tide rises.
   - The tide falls.
 ]
+
+== An enum with its own spacing <example>
+`#solution` and `#enum(spacing: 1.5em)[..][..]` on the next line: 1.5em between the word and the first item, as between the items.
+
+#solution
+#enum(spacing: 1.5em)[The tide rises.][The tide falls.]
+
+== A wide list by a rule <example>
+`#solution` and `#list[..][..]` inside `#[ ]` with `#set list(tight: false)`: the space of a paragraph between the word and the first item, as between the items.
+
+#solution
+#[
+  #set list(tight: false)
+  #list[The tide rises.][The tide falls.]
+]
+
+== An enum with the spacing of a rule <question>
+`#answer` and `#enum[..][..]` inside `#[ ]` with `#set enum(spacing: 1.5em)`: 1.5em between the word and the first item, as between the items.
+
+#answer
+#[
+  #set enum(spacing: 1.5em)
+  #enum[The tide rises.][The tide falls.]
+]
