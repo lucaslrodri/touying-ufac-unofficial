@@ -112,3 +112,20 @@ The solution starts in a new paragraph, below the word.
   #solution
   The box goes on as text.
 ]
+
+== The marker in a plain scope <question>
+`#answer` inside a `#[ ]` without a rule: the line and "Answer." stay, with the list under the word.
+
+#[
+  #answer
+  + 4
+  + 9
+]
+
+== The marker in an align <example>
+`#solution` inside an `#align(center)`: no line and no word, and the text goes on as text.
+
+#align(center)[
+  #solution
+  The centered text goes on.
+]

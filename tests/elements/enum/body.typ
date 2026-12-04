@@ -92,3 +92,23 @@ A list written as a function, with a label after it, under another pattern and u
 #enum(numbering: "a)")[gamma][delta] <enum-labeled-letter>
 
 Lists found by their labels: #context query(<enum-labeled-paren>).len() and #context query(<enum-labeled-letter>).len().
+
+== Full numbering
+Under a pattern of one symbol, a subitem shows only its own number, also under `#set enum(full: true)`; the pattern `"1.1."` shows the numbers of all levels.
+
+#cols[
+  `"1."` and `full: true`:
+  #[
+    #set enum(numbering: "1.", full: true)
+    + one
+      + nested
+  ]
+][
+  `"1.1."`:
+  #[
+    #set enum(numbering: "1.1.")
+    + one
+      + nested
+        + deeper
+  ]
+]

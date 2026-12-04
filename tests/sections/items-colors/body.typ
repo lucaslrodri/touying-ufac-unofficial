@@ -61,3 +61,8 @@ The same in an example.
 + The tide rises.
   + The water climbs the beach.
 + The tide falls.
+
+== A list with a label in a question <question>
+`#enum(numbering: "a)")[..][..]` with a label after it, in a question: it compiles, in the color of the box, and keeps its label (found: #context query(<enum-labeled-question>).len()).
+
+#enum(numbering: "a)")[The tide rises.][The tide falls.] <enum-labeled-question>
