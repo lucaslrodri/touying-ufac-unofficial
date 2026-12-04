@@ -55,8 +55,9 @@ The same in an example.
 ]
 
 == A pattern written in a question <question>
-`#set enum(numbering: "(a)")` written in the question reaches it: the letters are plain, in the color of the text.
+`#set enum(numbering: "(a)")` written in the question reaches it: the letters are plain, in the color of the text, and a subitem shows only its own letter.
 
 #set enum(numbering: "(a)")
 + The tide rises.
+  + The water climbs the beach.
 + The tide falls.

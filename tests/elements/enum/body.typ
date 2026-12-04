@@ -58,3 +58,29 @@ Any other `numbering` is plain, in the color of the text and not bold: only the 
     + two
   ]
 ]
+
+== Subitems under other patterns
+Under a pattern of one symbol, a subitem shows only its own number; a pattern of one symbol per level shows them all.
+
+#cols[
+  `"(a)"`:
+  #[
+    #set enum(numbering: "(a)")
+    + one
+      + nested
+  ]
+][
+  `"1."`:
+  #[
+    #set enum(numbering: "1.")
+    + one
+      + nested
+  ]
+][
+  `"1.a)"`:
+  #[
+    #set enum(numbering: "1.a)")
+    + one
+      + nested
+  ]
+]

@@ -417,9 +417,10 @@ form, for items that hold a block or a nested list: the `-` items of its body ge
 gives the arrows another color, and so does `#arrows(color: ..)[..]` for the `->` lines inside it. Bullet lists have
 three levels of yellow markers, and numbered lists are blue and bold: `1.`, `a)`, `i.` by level, and
 `#set enum(numbering: "a)")` starts at `a)`. Any other `numbering`, even `"1."` or `"i."`, is plain: not bold, in the
-color of the text. In a question or example these numbers and letters take the color of the box (@context-colors). A
-`#set enum(numbering: ..)` of the whole deck does not reach a question or example; one written in it does, and only
-`"a)"` is then colored.
+color of the text. Under a pattern of one symbol, as these, a subitem shows only its own number; a pattern of one
+symbol per level, such as `"1.a)"`, shows them all. In a question or example the blue numbers and letters of the theme
+take the color of the box (@context-colors). A `#set enum(numbering: ..)` of the whole deck does not reach a question
+or example; one written in it does, and only `"a)"` is then colored.
 
 ```example
 -> consequence
