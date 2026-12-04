@@ -50,7 +50,7 @@ The statement in text, then `#set enum(numbering: "a)")` right before `#answer`:
 + 9
 
 == A rule and the marker in a scope <question>
-`#[ ]` with `#set enum(numbering: "a)")`, `#answer` and the items: the line and "Answer." stay, and the answer starts at a).
+`#[ ]` with `#set enum(numbering: "a)")`, `#answer` and the items, then a sentence after the `]`: the line and "Answer." stay, the answer starts at a), and the sentence goes on under the items.
 
 #[
   #set enum(numbering: "a)")
@@ -58,9 +58,10 @@ The statement in text, then `#set enum(numbering: "a)")` right before `#answer`:
   + 4
   + 9
 ]
+The answer goes on after the scope.
 
 == A break, a rule and the marker <question>
-`---`, then `#set enum(numbering: "a)")` and `#answer`: "Answer." at the top of the next page, without the line, and the answer starts at a).
+`---`, then `#set enum(numbering: "a)")` and `#answer`: "Answer." on the first line of the next page, without the line and without its space, and the answer starts at a).
 
 ---
 
