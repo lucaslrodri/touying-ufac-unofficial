@@ -384,7 +384,7 @@ Call `fit(x, y)` first.
 == Colors by context <context-colors>
 
 In a box (an `emph-box`, a callout, a question or an example, a light cell of a table: @tables), bold text, alerts,
-highlights, underlines, arrows, the markers of the lists (and, in a question or example slide, their numbers), chips,
+highlights, underlines, arrows, the markers of the lists (and, in a question or example slide, the numbers of the theme: @lists), chips,
 links, icons (@icons) and the `===` pills take the color of the box; italic stays black, as bold and italic are on a
 slide. What has a style of its own keeps it: a code block, a box inside another box, which brings its own color, and
 a reference to a question or example, in the color of its kind. In the slide header, the footer and inside an alert or
@@ -409,16 +409,17 @@ light cell, `#secondary`, `#tertiary` and `#quaternary` also take it where their
 
 #slide-example("pills", columns: (1fr, 1fr))
 
-== Lists and terms
+== Lists and terms <lists>
 
 Consecutive lines starting with `->` become one list with a blue arrow. The list has to start the paragraph, after a
 blank line; an arrow in the middle of a line and the math arrow are left alone. `#arrow-list[..]` is its function
 form, for items that hold a block or a nested list: the `-` items of its body get the arrow. `#arrow-list(color: ..)`
 gives the arrows another color, and so does `#arrows(color: ..)[..]` for the `->` lines inside it. Bullet lists have
 three levels of yellow markers, and numbered lists are blue and bold: `1.`, `a)`, `i.` by level, and
-`#set enum(numbering: "a)")` starts at `a)`. Any other `numbering`, even `"1."` or `"i."`, is plain, in the color of
-the text. In a question or example the numbers take the color of the box (@context-colors), and a
-`#set enum(numbering: ..)` of the whole deck does not reach them: one written in the question or example itself does.
+`#set enum(numbering: "a)")` starts at `a)`. Any other `numbering`, even `"1."` or `"i."`, is plain: not bold, in the
+color of the text. In a question or example these numbers and letters take the color of the box (@context-colors). A
+`#set enum(numbering: ..)` of the whole deck does not reach a question or example; one written in it does, and only
+`"a)"` is then colored.
 
 ```example
 -> consequence

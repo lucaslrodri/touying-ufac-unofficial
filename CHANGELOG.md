@@ -18,7 +18,7 @@ Fixed:
 - A `===` inside a column, a box, a callout or a `#[ ]` with a rule of its own (`#set`, `#show`) stays where it is written, as the manual says: it is no longer repeated on the pages that continue the slide, nor shown there in place of the `===` of the slide.
 - The word of a solution ("Solution.", "Answer."), alone on its line, goes with what follows it to the next page when that does not fit (a paragraph after a blank line, a list, also `#enum(..)` and `#list(..)`, a figure, a table or another block), instead of staying alone at the bottom of the page; at the top of that page the dashed line is left out. `->` items, a `>` box, an equation box (a `>` before an equation) or a quote alone on the line after `#solution` or `#answer` are now a list, a box or a quote under the word, as after a blank line, instead of text after the word; `\>` keeps the sign as text.
 - `#solution` and `#answer` after a `#set` or a `#show` in the body of a question or example (a `#set enum(numbering: "a)")` before the items, for example), or inside a `#[ ]` with one of its own, open the solution: the line and the word no longer disappear.
-- In a question or example, the letters of `#set enum(numbering: "a)")` take the color of the box, as the default numbers do, instead of blue.
+- In a question or example, the letters of a `#set enum(numbering: "a)")` written in it take the color of the box, as the default numbers do, instead of blue.
 
 ## 0.3.0
 
