@@ -121,3 +121,10 @@ The statement leaves no room for the word with the figure below it. The statemen
 
 #solution
 #figure(image("../../logo.svg", height: 9em), caption: [The figure goes to the next page with "Solution.", under the subtitle.])
+
+== The word before a paragraph, after a blank line <example>
+The statement leaves no room for the word with the paragraph below it. The statement leaves no room for the word with the paragraph below it. The statement leaves no room for the word with the paragraph below it. The statement leaves no room for the word with the paragraph below it. The statement leaves no room for the word with the paragraph below it. The statement leaves no room for the word with the paragraph below it. The statement leaves no room for the word with the paragraph below it. The statement leaves no room for the word with the paragraph below it. The statement leaves no room for the word with the paragraph below it. It goes on. It goes on. It goes on. It goes on. It goes on.
+
+#solution
+
+The paragraph goes to the next page with "Solution.", without the line. It has two lines, so that it is not split in two.
