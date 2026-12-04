@@ -304,9 +304,10 @@ line and "Solution." or "Answer." in bold at the start of the text that follows.
 solution starts on the next line. With a `#pause` right before or after the marker, the solution appears on the next
 step of the slide (@touying).
 
-A blank line after the marker, or a list (`-`, `+`, `->`, `#arrow-list`, `#enum(..)`), a `>` box, a quotation
-(`"text"` or `#quote`), an `emph-box`, a figure, a table, a block equation, a code block or another block (a callout,
-columns…) right after it, leaves the word alone on its line, with the solution under it. Alone on its line, the word
+A blank line after the marker, or a list (`-`, `+`, `->`, `#arrow-list` or the function forms `#list(..)` and
+`#enum(..)`), a `>` box, a quotation (`"text"` or `#quote`), an `emph-box`, a figure, a table, a block equation, a
+code block or another block (a callout, columns…) right after it, leaves the word alone on its line, with the
+solution under it. Alone on its line, the word
 never ends a page: when what follows does not fit, the word goes with it to the next page. There, as after `---`, the
 dashed line is left out: at the top of a page it has nothing to separate.
 
@@ -410,12 +411,12 @@ light cell, `#secondary`, `#tertiary` and `#quaternary` also take it where their
 
 Consecutive lines starting with `->` become one list with a blue arrow. The list has to start the paragraph, after a
 blank line; an arrow in the middle of a line and the math arrow are left alone. `#arrow-list[..]` is its function
-form, for items that hold a block or a nested list: the `-` items of its body get the arrow. `#arrow-list(color: ..)` gives the arrows another color, and so does `#arrows(color: ..)[..]` for the
-`->` lines inside it. Bullet lists have three levels of
-yellow markers, and numbered lists are blue and bold: `1.`, `a)`, `i.` by level. `#set enum(numbering: "a)")` starts
-at `a)`. In a question or example the numbers take the color of the box, and a `#set enum(numbering: ..)` of the whole
-deck does not reach them: one written in the question or example itself does. Only these patterns of the theme are
-colored and bold; another one, as `"(a)"`, comes out in the color of the text.
+form, for items that hold a block or a nested list: the `-` items of its body get the arrow. `#arrow-list(color: ..)`
+gives the arrows another color, and so does `#arrows(color: ..)[..]` for the `->` lines inside it. Bullet lists have
+three levels of yellow markers, and numbered lists are blue and bold: `1.`, `a)`, `i.` by level. `#set enum(numbering: "a)")` starts
+at `a)`. A `#set enum(numbering: ..)` of the whole deck does not reach a question or example, whose numbers take the
+color of the box (@context-colors): one written in the question or example itself does. Only `1.`, `a)` and `i.` are
+colored and bold: another pattern, such as `"(a)"`, is plain, in the color of the text.
 
 ```example
 -> consequence
