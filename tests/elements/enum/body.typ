@@ -36,3 +36,25 @@
   + step two
 ]
 ]
+
+== Other patterns
+Any other `numbering` is plain, in the color of the text and not bold: only the numbering of the theme and `"a)"` are blue.
+
+#cols[
+  `"(a)"` in an `#enum`:
+  #enum(numbering: "(a)")[alpha][beta]
+][
+  `"1."` in a `#set`:
+  #[
+    #set enum(numbering: "1.")
+    + one
+    + two
+  ]
+][
+  `"i."` in a `#set`:
+  #[
+    #set enum(numbering: "i.")
+    + one
+    + two
+  ]
+]

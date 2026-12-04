@@ -37,3 +37,26 @@ The same in an example.
 + Read the capital
   + and the rate
 + Show the amount
+
+#[
+  #set enum(numbering: "(a)")
+
+  == A pattern of the deck on a slide
+  `#set enum(numbering: "(a)")` in a `#[ ]` around this slide and the next: on this slide, the letters are plain, in the color of the text.
+
+  + The tide rises.
+  + The tide falls.
+
+  == A pattern of the deck in a question <question>
+  The same rule does not reach the question: the numbers of the theme, in the color of the box.
+
+  + The tide rises.
+  + The tide falls.
+]
+
+== A pattern written in a question <question>
+`#set enum(numbering: "(a)")` written in the question reaches it: the letters are plain, in the color of the text.
+
+#set enum(numbering: "(a)")
++ The tide rises.
++ The tide falls.
