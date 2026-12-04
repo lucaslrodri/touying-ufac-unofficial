@@ -258,8 +258,8 @@ repeated: one inside a column, a box (an `emph-box`, for example), a callout or 
 
 #slide-example("overflow", pages: (1, 2))
 
-`#slide` is the slide that every `==` opens; calling it gives Touying's arguments, such as `composer`, which lays out the
-bodies of a slide in columns.
+`#slide` is the slide that every `==` opens; calling it by hand gives access to Touying's arguments, such as
+`composer`, which lays out the bodies of a slide in columns.
 
 #see("ufac", "slide()")
 
@@ -306,9 +306,9 @@ step of the slide (@touying). The marker works in the body of the slide, also in
 (`#set`, `#show`); inside a column or a box on the slide (an `emph-box`, a callout), or on a slide of another kind, it
 shows nothing and the text after it goes on as text.
 
-A blank line after the marker, or a list (`-`, `+`, `->`, `#arrow-list` or the function forms `#list(..)` and
-`#enum(..)`), a `>` box, a quotation (`"text"` or `#quote`), an `emph-box`, a figure, a table, a block equation, a
-code block or another block (a callout, columns…) right after it, leaves the word alone on its line, with the
+A blank line after the marker, or a list (`-`, `+`, `->` or their function forms `#list(..)`, `#enum(..)` and
+`#arrow-list[..]`), a `>` box, a quotation (`"text"` or `#quote`), an `emph-box`, a figure, a table, a block equation,
+a code block or another block (a callout, columns…) right after it, leaves the word alone on its line, with the
 solution under it. Alone on its line, the word
 never ends a page: when what follows does not fit, the word goes with it to the next page. There the dashed line is
 left out: at the top of a page it has nothing to separate.
