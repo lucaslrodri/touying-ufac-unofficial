@@ -84,3 +84,11 @@ Under a pattern of one symbol, a subitem shows only its own number; a pattern of
       + nested
   ]
 ]
+
+== Lists with a label
+A list written as a function, with a label after it, under another pattern and under `"a)"`: both compile and keep their labels.
+
+#enum(numbering: "(a)")[alpha][beta] <enum-labeled-paren>
+#enum(numbering: "a)")[gamma][delta] <enum-labeled-letter>
+
+Lists found by their labels: #context query(<enum-labeled-paren>).len() and #context query(<enum-labeled-letter>).len().

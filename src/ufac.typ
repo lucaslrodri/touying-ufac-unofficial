@@ -405,12 +405,12 @@
 /// The counting symbols of a numbering pattern, the ones Typst replaces by the numbers: one in `"(a)"` and `"1."`, two
 /// in `"1.a)"`.
 ///
-/// #test(`_counting("(a)") == 1`, `_counting("i.") == 1`, `_counting("1.a)") == 2`, `_counting("(A)") == 1`)
+/// #test(`_counting("(a)") == 1`, `_counting("i.") == 1`, `_counting("1.a)") == 2`, `_counting("(A)") == 1`, `_counting("(١)") == 1`)
 /// -> int
 #let _counting(
   /// The pattern. -> str
   pattern,
-) = pattern.clusters().filter(c => c in "1aAiIαΑ一壹あいアイא가ㄱ*①⓵").len()
+) = pattern.clusters().filter(c => c in "1aAiIαΑ一壹あいアイא가ㄱ*١۱१১ক①⓵").len()
 
 /// Inside the box of an item only what has no style of its own takes its color (bold text, markers, arrows,
 /// highlights, inline code, links), as in an `emph-box`, plus the numbers of the lists, always blue elsewhere; a code
@@ -430,7 +430,7 @@
   set enum(full: true, numbering: num(("1.", "a)", "i.")))
   // the alternative order of `#set enum(numbering: "a)")`, which the theme rebuilds in blue elsewhere: here in the color
   // of the item
-  show enum.where(numbering: "a)"): it => { let f = it.fields(); let ch = f.remove("children"); enum(..f, full: true, numbering: num(("a)", "i.", "1.")), ..ch) }
+  show enum.where(numbering: "a)"): it => { let f = it.fields(); let ch = f.remove("children"); let _ = f.remove("label", default: none); enum(..f, full: true, numbering: num(("a)", "i.", "1.")), ..ch) }
   _in-box(_box-ink(c), body)
 }
 
@@ -1178,11 +1178,12 @@
   set enum(full: true, numbering: num(("1.", "a)", "i.")))
   // `#set enum(numbering: "a)")`: rebuild the enum with the alternative pattern order (a `set` would not
   // override an explicit field)
-  show enum.where(numbering: "a)"): it => { let f = it.fields(); let ch = f.remove("children"); enum(..f, full: true, numbering: num(("a)", "i.", "1.")), ..ch) }
+  show enum.where(numbering: "a)"): it => { let f = it.fields(); let ch = f.remove("children"); let _ = f.remove("label", default: none); enum(..f, full: true, numbering: num(("a)", "i.", "1.")), ..ch) }
   // another pattern of one counting symbol (`"(a)"`, `"1."`) shows only its own level, as in Typst, and not the
   // numbers of all levels that the `full: true` of the theme would give it ("(a(a)"); `"1.a)"` keeps them
   show enum: it => if type(it.numbering) == str and it.numbering != "a)" and it.full and _counting(it.numbering) == 1 {
-    let f = it.fields(); let ch = f.remove("children"); enum(..f, full: false, ..ch)
+    set enum(full: false)
+    it
   } else { it }
   // bold and italic: black on a slide; in a light box bold takes the color of the box and italic stays black;
   // elsewhere (a pill, the blue page, a dark cell, the `==` title, the footer, an alert) both take the color of the

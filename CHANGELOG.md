@@ -20,6 +20,7 @@ Fixed:
 - `#solution` and `#answer` after a `#set` or a `#show` in the body of a question or example (a `#set enum(numbering: "a)")` before the items, for example), or inside a `#[ ]` with one of its own, open the solution: the line and the word no longer disappear.
 - In a question or example, the letters of a `#set enum(numbering: "a)")` written in it take the color of the box, as the default numbers do, instead of blue.
 - A subitem under a `#set enum(numbering: ..)` with one counting symbol, such as `"(a)"` or `"1."`, shows only its own number, `(a)`, instead of the numbers of all the levels, `(a(a)`, also with `full: true`; a pattern with one symbol per level, such as `"1.1."` or `"1.a)"`, still shows them all.
+- A list written as a function with a label after it, such as `#enum(numbering: "a)")[..][..] <steps>`, compiles and keeps its label.
 
 ## 0.3.0
 
