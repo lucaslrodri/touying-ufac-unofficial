@@ -14,7 +14,7 @@ The statement fills most of the page, so the table of the answer does not fit be
 #figure(table(columns: 2, table.header([Tide], [Time]), [High], [6:10], [Low], [12:22], [High], [18:35], [Low], [0:47]))
 
 == The word before a figure, after a pause <example>
-The same with `#pause` before `#solution`: the line, the word and the figure appear together on the next subslide, on the next page. The statement fills most of the page, so the figure of the solution does not fit below it. The statement fills most of the page, so the figure of the solution does not fit below it. The statement fills most of the page, so the figure of the solution does not fit below it.
+The same with `#pause` before `#solution`: the word and the figure appear together on the next subslide, on the next page, without the line. The statement fills most of the page, so the figure of the solution does not fit below it. The statement fills most of the page, so the figure of the solution does not fit below it. The statement fills most of the page, so the figure of the solution does not fit below it.
 
 #pause
 #solution
